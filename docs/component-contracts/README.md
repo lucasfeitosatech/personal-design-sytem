@@ -14,9 +14,9 @@ not remove a contract prop, rename it, or change what it means.
 | Button | yes | yes | Hover becomes pressed; `loading` blocks interaction and announces busy |
 | Card | yes | yes | Border and luminance, never a shadow |
 | Spinner | yes | yes | `label` is required and announced on both |
-| Field | yes | yes | Web binds by `htmlFor`; native puts the label on the control and hides the visible one |
-| TextField | yes | yes | Binding differs (`target.value` vs `onChangeText`), contract does not. Native label floats inside the frame, no notch (0.11.0) |
-| Textarea | yes | yes | Label rests at the first line, not centred; native lifts it inside the frame and the box grows by one space (0.11.0) |
+| Field | yes | yes | Web binds by `htmlFor`; native puts the label on the control and hides the visible one; native errors expand in place via `Collapse` (0.15.1) |
+| TextField | yes | yes | Binding differs (`target.value` vs `onChangeText`), contract does not. Native label floats inside a 60/52 pt frame with transform-only native motion and overlaid 2 pt focus stroke, no notch (0.15.1) |
+| Textarea | yes | yes | Label rests at the first line, not centred; native lifts it inside the frame above the scrollable input so scrolled text never passes behind it (0.15.1) |
 | PasswordField | yes | yes | Reveal flips `type`, so a password manager still sees one field; the native eye is drawn with `react-native-svg` (0.7.1) |
 | Switch | yes | yes | Commits on the spot; native uses the platform control |
 | Checkbox | yes | yes | Part of a form. `indeterminate` is a DOM property on the web and `"mixed"` on native |
@@ -26,7 +26,7 @@ not remove a contract prop, rename it, or change what it means.
 | Section | yes | yes | Sentence case heading (D-18), mono meta, one quiet action; `plain` opens the block with a hairline on both renderers (0.7.1) |
 | Eyebrow | yes | yes | Mono uppercase label before a title; optional index and accent dot (0.6.0 web, 0.7.1 native) |
 | Divider | yes | yes | Decorative and hidden from assistive technology; native uses the platform hairline |
-| Select | yes | yes | Two different controls: a combobox popover on the web, a bottom sheet on a device |
+| Select | yes | yes | Combobox popover on the web; in place on a device — stretched `SegmentedControl` for 2–4 short options (`auto`), otherwise an expanding list or `columns` grid via `Collapse`, no sheet (0.15.1) |
 | Modal | yes | yes | Centred dialog with focus trap on the web; bottom sheet with stacked actions on a device. An action accepts `disabled`: no press, announced as unavailable, painted with the disabled tone (0.8.1) |
 | Toast | yes | yes | Auto-dismiss 6s, 10s with an action, paused on hover; an error never dismisses itself. `leaving`/`onExited` play the exit on a device; the web accepts and ignores them (0.8.0). `actionDisabled` keeps the action visible but off, in the disabled tone (0.8.1) |
 | MoneyInput | yes | yes | Value is digits in cents; fills from the right so the caret never moves. Focus selects the amount, so typing replaces a pre-filled figure. `autoFocus` on both; native also takes a ref to the inner `TextInput`, so an application can focus the field when the modal around it opens (0.8.1) |
@@ -50,6 +50,7 @@ not remove a contract prop, rename it, or change what it means.
 | BatteryInput | yes | yes | The same level as a charge in ten cells; a tap fills up to its cell (`batteryLevelAt`). Accent at every level, never an alarm colour (0.14.0) |
 | MoodFace | yes | yes | A face from `faceGeometry(level)`: mouth and brows bend, the eyes do not (they would read as energy). Tweens with the number tween; decorative unless it has a `label` (0.14.0) |
 | Reveal | yes | no | Scroll-driven fade-up on `animation-timeline: view()`; pure CSS, no JS, content never waits hidden (0.7.0) |
+| Collapse | no | yes | Native vertical disclosure animating height and opacity in place, interruptible, `auto` height at rest, keeping last children mounted until exit ends (0.15.1) |
 
 ## Where the shared base pays
 
@@ -117,12 +118,14 @@ The rules every animation pays:
   PostScript name), and the native `Text` reads them. The files themselves can only live in an app:
   an app that has not bundled Libre Franklin and IBM Plex Mono resolves nothing and falls back to the
   platform font, which is a silent, non-breaking degradation.
-- **The native label floats inside the frame (0.11.0).** The label no longer crosses the border,
-  so there is no notch to fake: it lands 6pt inside the top, the input keeps the first line clear
-  of it with a top padding (20pt on `TextField`; one more `space[3]` on a lifted `Textarea`, which
-  grows by the same room so the bottom padding survives). The minimum frame heights already hold
-  it, so nothing in the core moved. `surfaceBehind` is kept accepted — deprecated, no effect — so
-  existing callers keep compiling.
+- **The native label floats inside the frame (0.15.1).** The label no longer crosses the border
+  and there is no notch: native frames are 60 pt (`md`) / 52 pt (`sm`), radius 14, side padding 16
+  (`internal/fieldFrame.ts`, leaving core's `INPUT_HEIGHT` untouched for the web). The label lifts
+  by `transform` (`translateY` + `scale`, `transformOrigin: 'left top'`) on the native driver over
+  180 ms, while the 2 pt focus stroke and light accent tint fade in as overlays over 150 ms so
+  content never shifts. On `Textarea`, the scrollable input sits strictly below the raised label's
+  slot so scrolled lines never pass behind it. `surfaceBehind` and `Select`'s `safeBottom` stay
+  accepted — deprecated, no effect — so existing callers keep compiling.
 - **Sheet gestures.** The native sheet closes by tapping the scrim, not by dragging. Dragging needs
   a gesture library and which one is the application's decision, so the sheet stays gesture-free and
   an app can wrap it.

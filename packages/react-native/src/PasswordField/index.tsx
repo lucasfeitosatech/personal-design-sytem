@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { forwardRef, useState, type ComponentRef } from 'react';
+import { Pressable, type TextInput } from 'react-native';
 import { Circle, Path, Svg } from 'react-native-svg';
-import { Pressable } from 'react-native';
 import { TextField, type TextFieldProps } from '../TextField';
 import { useTheme } from '../theme/ThemeProvider';
 import { styles } from './styles';
@@ -12,12 +12,16 @@ export type PasswordFieldProps = Omit<TextFieldProps, 'secret' | 'suffix' | 'mod
   concealLabel?: string;
 };
 
-/** A TextField that hides its value, with a reveal control inside the frame. */
-export function PasswordField({ revealLabel = 'Mostrar senha', concealLabel = 'Ocultar senha', ...rest }: PasswordFieldProps) {
+/** A TextField that hides its value, with a reveal control centred inside the frame. */
+export const PasswordField = forwardRef<ComponentRef<typeof TextInput>, PasswordFieldProps>(function PasswordField(
+  { revealLabel = 'Mostrar senha', concealLabel = 'Ocultar senha', ...rest },
+  ref,
+) {
   const [revealed, setRevealed] = useState(false);
   const { palette } = useTheme();
   return (
     <TextField
+      ref={ref}
       {...rest}
       secret={!revealed}
       textContentType="password"
@@ -36,7 +40,7 @@ export function PasswordField({ revealLabel = 'Mostrar senha', concealLabel = 'O
       }
     />
   );
-}
+});
 
 /**
  * The eye shows what pressing will do: open while the value is hidden, struck through while it is

@@ -2,9 +2,15 @@ import { formatMoney, moneyDigits, type MoneyInputContract } from '@lucasfeitosa
 import { forwardRef, type ComponentRef } from 'react';
 import { type TextInput } from 'react-native';
 import { Text } from '../Text';
-import { TextField } from '../TextField';
+import { TextField, type TextFieldProps } from '../TextField';
 
-export type MoneyInputProps = MoneyInputContract & { surfaceBehind?: string };
+export type MoneyInputProps = MoneyInputContract & {
+  align?: 'left' | 'right';
+  onFocus?: TextFieldProps['onFocus'];
+  onBlur?: TextFieldProps['onBlur'];
+  /** @deprecated Kept accepted so existing callers keep compiling; it has no effect. */
+  surfaceBehind?: string;
+};
 
 /**
  * Money in BRL, filling from the right. The number pad is the only keyboard that makes sense here.
@@ -14,7 +20,7 @@ export type MoneyInputProps = MoneyInputContract & { surfaceBehind?: string };
  * settles; `autoFocus` is the mount-time version of the same move.
  */
 export const MoneyInput = forwardRef<ComponentRef<typeof TextInput>, MoneyInputProps>(function MoneyInput(
-  { value = '', onValueChange, placeholder = '0,00', autoFocus, ...rest },
+  { value = '', onValueChange, placeholder = '0,00', align = 'right', autoFocus, ...rest },
   ref,
 ) {
   return (
@@ -22,7 +28,7 @@ export const MoneyInput = forwardRef<ComponentRef<typeof TextInput>, MoneyInputP
       ref={ref}
       {...rest}
       mono
-      align="right"
+      align={align}
       mode="numeric"
       selectTextOnFocus
       placeholder={placeholder}
