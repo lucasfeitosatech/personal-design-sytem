@@ -39,7 +39,10 @@ not remove a contract prop, rename it, or change what it means.
 | PracticeTile | yes | yes | 64 pt toggling tile; `partial` is the checkbox `mixed` state and a half fill, not a colour |
 | AffirmationCard | yes | yes | A sentence with its source; `onToggle` makes it a disclosure, otherwise the source stays visible |
 | AIAction / AIPanel | yes | yes | The action is quiet, never primary; `unavailable` is a panel state, not an error |
-| BillRow | yes | yes | Read-only row with one trailing 44 pt control; the name truncates, the figure never does |
+| BillRow | yes | yes | A day tile, the name, what the date means and one trailing 44 pt control; the figure never truncates. With `onPressBody` the rest of the row is a second target, named by `bodyLabel` (0.15.0) |
+| DayTile | yes | yes | The day over a short caption, leading a row; the tone repeats what the row says in words, never carries it alone (0.15.0) |
+| SegmentedControl | yes | yes | Two to four short options, all in sight; a radio group to a reader. Native: 44 pt, the thumb slides (0.15.0) |
+| Sheet | no | yes | Rises from the bottom, drags down to close, holds a footer above the keyboard. The web one is the app's own for now (0.15.0) |
 | DateStrip | yes | yes | A week of days; the dot is never the only signal — each day's label says it in words |
 | AnimatedNumber | yes | yes | Settles on a new value with the core tween; the moving text is hidden from the reader, who hears the final value once (0.7.0 web, 0.8.0 native) |
 | ProgressBar | yes | yes | `role="meter"` for a measured share, not a loading indicator; first paint fills from 0, later changes transition (0.7.0 web, 0.8.0 native) |
