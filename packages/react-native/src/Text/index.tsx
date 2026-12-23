@@ -1,8 +1,8 @@
-import { TEXT_TONE_TOKEN, TEXT_WEIGHT_VALUE, type TextContract } from '@lucasfeitosatech/design-core';
+import { TEXT_TONE_TOKEN, type TextContract } from '@lucasfeitosatech/design-core';
 import { nativeText as textScale } from '@lucasfeitosatech/design-tokens';
 import { Text as RNText, type TextProps as RNTextProps } from 'react-native';
 import { useTheme } from '../theme/ThemeProvider';
-import { fontFamily, styles } from './styles';
+import { fontFamily, fontWeight, LINE_HEIGHT, styles, TRACKING } from './styles';
 
 export type TextProps = Omit<RNTextProps, 'children'> & TextContract;
 
@@ -16,14 +16,15 @@ export function Text({ size = 'base', tone = 'default', weight = 'regular', mono
     <RNText
       numberOfLines={lines}
       style={[
-        styles.base,
         {
           fontSize: textScale[size],
+          lineHeight: LINE_HEIGHT[size],
+          letterSpacing: TRACKING[size],
           color: palette[TEXT_TONE_TOKEN[tone]],
-          fontWeight: TEXT_WEIGHT_VALUE[weight],
+          fontWeight: fontWeight(weight),
           fontFamily: fontFamily(weight, mono),
         },
-        mono ? { fontVariant: ['tabular-nums'] } : null,
+        mono ? styles.figures : null,
         style,
       ]}
       {...rest}

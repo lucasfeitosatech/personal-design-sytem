@@ -6,11 +6,8 @@ import { useReduceMotion } from './useReduceMotion';
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 
-/**
- * The native translation of `--ds-ease-spring`. React Native has no CSS `linear(...)` timing, so
- * the pop is a real spring with the constants the web curve was tuned around.
- */
-const SPRING = { damping: 14, stiffness: 180, mass: 1 } as const;
+/** Looser than the travel springs: a pop is allowed to overshoot, a panel is not. */
+const POP = { damping: 14, stiffness: 180, mass: 1 } as const;
 
 const CHECK_PATH = 'M3 8.5l3.2 3L13 4.5';
 /**
@@ -86,14 +83,14 @@ export function CheckMark({ animate, size = 16, color }: { animate: boolean; siz
  */
 export function PopMark({ animate, size, style, children }: { animate: boolean; size: number; style?: StyleProp<ViewStyle>; children?: ReactNode }) {
   const reduced = useReduceMotion();
-  const scale = useRef(new Animated.Value(animate && !reduced ? 0.85 : 1)).current;
+  const scale = useRef(new Animated.Value(animate && !reduced ? 0.7 : 1)).current;
 
   useEffect(() => {
     if (!animate || reduced) {
       scale.setValue(1);
       return;
     }
-    const pop = Animated.spring(scale, { toValue: 1, ...SPRING, useNativeDriver: true });
+    const pop = Animated.spring(scale, { toValue: 1, ...POP, useNativeDriver: true });
     pop.start();
     return () => pop.stop();
   }, [animate, reduced, scale]);

@@ -10,7 +10,7 @@ export type SwitchProps = SwitchContract;
  * The platform switch, not a drawn one: it carries the gesture, the animation and the accessibility
  * announcement each OS expects, and users recognise it. Only the colours come from the system.
  */
-export function Switch({ checked, onCheckedChange, label, description, disabled }: SwitchProps) {
+export function Switch({ checked, onCheckedChange, label, hideLabel = false, description, disabled }: SwitchProps) {
   const { palette } = useTheme();
   const toggle = () => !disabled && onCheckedChange(!checked);
 
@@ -31,17 +31,19 @@ export function Switch({ checked, onCheckedChange, label, description, disabled 
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
         trackColor={{ false: palette.surfaceRaised, true: palette.accent }}
-        thumbColor={palette.surface}
+        thumbColor="#ffffff"
         ios_backgroundColor={palette.surfaceRaised}
       />
-      <View style={styles.labels}>
-        <Text size="base">{label}</Text>
-        {description ? (
-          <Text size="xs" tone="tertiary">
-            {description}
-          </Text>
-        ) : null}
-      </View>
+      {hideLabel && !description ? null : (
+        <View style={styles.labels}>
+          {hideLabel ? null : <Text size="base">{label}</Text>}
+          {description ? (
+            <Text size="sm" tone="tertiary">
+              {description}
+            </Text>
+          ) : null}
+        </View>
+      )}
     </Pressable>
   );
 }

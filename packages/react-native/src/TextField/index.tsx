@@ -5,7 +5,6 @@ import { Animated, Pressable, Text, TextInput, View, type LayoutChangeEvent, typ
 import { Field } from '../Field';
 import { NotchedOutline } from '../internal/NotchedOutline';
 import { useReduceMotion } from '../internal/useReduceMotion';
-import { fontFamily } from '../Text/styles';
 import { useTheme } from '../theme/ThemeProvider';
 import { FLOAT_DURATION, keyboardFor, NATIVE_LABEL_FLOAT_LINE, NATIVE_LABEL_FLOAT_SIZE, NATIVE_LABEL_REST_LINE, NOTCH_GAP, styles } from './styles';
 
@@ -84,10 +83,10 @@ export const TextField = forwardRef<ComponentRef<typeof TextInput>, TextFieldPro
     Animated.timing(progress, { toValue: lifted ? 1 : 0, duration: FLOAT_DURATION, useNativeDriver: false }).start();
   }, [lifted, progress, reduced]);
 
-  const borderColor = error ? palette.overdue : focused ? palette.accent : palette.border;
+  const borderColor = error ? palette.overdue : focused ? palette.accent : palette.borderStrong;
   // 2px on focus. The stroke is the outline's, not the frame's, so the content never moves.
   const borderWidth = focused ? 2 : 1;
-  const labelColor = error ? palette.overdue : focused ? palette.accent : palette.textTertiary;
+  const labelColor = error ? palette.overdue : focused ? palette.accent : palette.textSecondary;
   const fill = disabled ? palette.surfaceRaised : palette.surface;
   // Constant: with no border on the frame, the padding cannot breathe with focus.
   const pad = (size === 'sm' ? space[2] : space[3]) + 1;
@@ -129,7 +128,7 @@ export const TextField = forwardRef<ComponentRef<typeof TextInput>, TextFieldPro
                 style={[
                   styles.input,
                   { color: palette.text, textAlign: align },
-                  mono ? { fontFamily: fontFamily('regular', true) } : null,
+                  mono ? styles.figures : null,
                 ]}
                 placeholder={lifted ? placeholder : undefined}
                 placeholderTextColor={palette.textTertiary}

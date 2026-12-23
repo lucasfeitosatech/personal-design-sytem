@@ -1,9 +1,10 @@
-import { type ListRowContract } from '@lucasfeitosatech/design-core';
-import { Children, type ReactNode, isValidElement } from 'react';
+import { LIST_ROW_MIN_HEIGHT, type ListRowContract } from '@lucasfeitosatech/design-core';
+import { Children, isValidElement, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
+import { Glyph } from '../internal/Glyph';
 import { Text } from '../Text';
 import { useTheme } from '../theme/ThemeProvider';
-import { LIST_ROW_MIN_HEIGHT, styles } from './styles';
+import { styles } from './styles';
 
 export type ListRowProps = ListRowContract & {
   /**
@@ -34,39 +35,27 @@ export function ListRow({ label, icon, meta, detail, trailing, onPress, disabled
       accessibilityLabel={announce}
       disabled={disabled || !onPress}
       onPress={onPress}
-      style={({ pressed }) => [styles.row, { minHeight: LIST_ROW_MIN_HEIGHT }, pressed ? { backgroundColor: palette.surfaceRaised } : null, disabled ? styles.disabled : null]}
+      style={({ pressed }) => [styles.row, { minHeight: LIST_ROW_MIN_HEIGHT }, pressed ? { backgroundColor: palette.surfaceMuted } : null, disabled ? styles.disabled : null]}
     >
-      {icon ? <View style={[styles.icon, { backgroundColor: palette.surfaceRaised }]}>{icon}</View> : null}
+      {icon ? <View style={[styles.icon, { backgroundColor: palette.accentSoft }]}>{icon}</View> : null}
       <View style={styles.main}>
         <Text maxFontSizeMultiplier={1.2}>
           {label}
         </Text>
         {detail ? (
-          <Text size="xs" tone="secondary">
+          <Text size="sm" tone="tertiary" maxFontSizeMultiplier={1.2}>
             {detail}
           </Text>
         ) : null}
       </View>
       {meta !== undefined && meta !== null ? (
-        <Text size="xs" tone="tertiary" mono>
+        <Text size="sm" tone="secondary" mono maxFontSizeMultiplier={1.2}>
           {meta}
         </Text>
       ) : null}
-      {trailingNode(trailing ?? (onPress ? 'chevron' : 'none'))}
+      {trailing === 'chevron' || (trailing === undefined && onPress) ? <Glyph name="chevronRight" size={18} color={palette.textTertiary} /> : trailing === 'none' ? null : trailing}
     </Pressable>
   );
-}
-
-function trailingNode(trailing: ListRowProps['trailing']): ReactNode {
-  if (trailing === 'none') return null;
-  if (trailing === 'chevron' || trailing === undefined) {
-    return (
-      <Text size="lg" tone="tertiary">
-        ›
-      </Text>
-    );
-  }
-  return trailing;
 }
 
 /**

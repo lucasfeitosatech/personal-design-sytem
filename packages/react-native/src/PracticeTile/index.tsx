@@ -47,7 +47,7 @@ export function PracticeTile({ label, meta, state = 'idle', onPress, disabled = 
       ]}
     >
       {/* The key remounts the mark on every new `done`, which is what replays the pop. */}
-      <PopMark key={turnCount} animate={turnCount > 0} size={MARK} style={[styles.mark, { borderColor: markColor ?? palette.textTertiary }]}>
+      <PopMark key={turnCount} animate={turnCount > 0} size={MARK} style={[styles.mark, { borderColor: markColor ?? palette.pending }]}>
         {token.half ? <View style={[styles.half, { backgroundColor: markColor }]} /> : null}
         {markColor && !token.half ? (
           <View style={[styles.fill, { backgroundColor: markColor }]}>
@@ -56,11 +56,11 @@ export function PracticeTile({ label, meta, state = 'idle', onPress, disabled = 
         ) : null}
       </PopMark>
       <View style={styles.labels}>
-        <Text size="base" weight="medium" lines={2} maxFontSizeMultiplier={1.2}>
+        <Text size="md" weight="semibold" lines={2} maxFontSizeMultiplier={1.2}>
           {label}
         </Text>
         {meta ? (
-          <Text size="xs" tone="tertiary" mono maxFontSizeMultiplier={1.2}>
+          <Text size="xs" tone={state === 'done' ? 'secondary' : 'tertiary'} mono maxFontSizeMultiplier={1.2} style={styles.meta}>
             {meta}
           </Text>
         ) : null}

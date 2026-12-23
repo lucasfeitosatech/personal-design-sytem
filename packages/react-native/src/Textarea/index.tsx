@@ -52,7 +52,7 @@ export function Textarea({ label, hint, error, required, disabled, rows = 4, max
     Animated.timing(progress, { toValue: lifted ? 1 : 0, duration: FLOAT_DURATION, useNativeDriver: false }).start();
   }, [lifted, progress, reduced]);
 
-  const borderColor = error ? palette.overdue : focused ? palette.accent : palette.border;
+  const borderColor = error ? palette.overdue : focused ? palette.accent : palette.borderStrong;
   // 2px on focus. The stroke is the outline's, not the frame's, so the content never moves.
   const borderWidth = focused ? 2 : 1;
   const fill = disabled ? palette.surfaceRaised : palette.surface;
@@ -167,7 +167,7 @@ export function Textarea({ label, hint, error, required, disabled, rows = 4, max
             style={[
               styles.label,
               {
-                color: error ? palette.overdue : focused ? palette.accent : palette.textTertiary,
+                color: error ? palette.overdue : focused ? palette.accent : palette.textSecondary,
                 left: pad,
                 // At rest the label rests on the first line; lifted, the centre of its line lands
                 // on the centre of the stroke. Both use the measured line height, so Dynamic

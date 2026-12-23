@@ -1,6 +1,7 @@
 import { nativeText, radius } from '@lucasfeitosatech/design-tokens';
 import { StyleSheet } from 'react-native';
 import { TEXTAREA_LINE_HEIGHT, TEXTAREA_PADDING_Y } from '@lucasfeitosatech/design-core';
+import { fontFamily } from '../Text/styles';
 
 /**
  * The minimum clearance the raised label owns above the scrollable input; the component grows it
@@ -17,8 +18,8 @@ export const styles = StyleSheet.create({
   /** Space the label's lower half occupies; the input starts below it. */
   spacer: { height: TEXTAREA_NOTCH_CLEAR },
   /** Invisible twin of the raised label; it only measures the width the notch must open to. */
-  measure: { position: 'absolute', left: 0, top: 0, opacity: 0 },
+  measure: { position: 'absolute', left: 0, top: 0, opacity: 0, fontFamily: fontFamily('regular', false) },
   /** Absolute over the frame; it crosses the stroke the outline notches out around it. */
-  label: { position: 'absolute', zIndex: 1 },
-  input: { flex: 1, padding: 0, paddingVertical: TEXTAREA_PADDING_Y, fontSize: nativeText.base, lineHeight: TEXTAREA_LINE_HEIGHT },
+  label: { position: 'absolute', zIndex: 1, fontFamily: fontFamily('regular', false) },
+  input: { flex: 1, padding: 0, paddingVertical: TEXTAREA_PADDING_Y, fontSize: nativeText.base, lineHeight: TEXTAREA_LINE_HEIGHT, fontFamily: fontFamily('regular', false) },
 });

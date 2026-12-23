@@ -1,6 +1,7 @@
 import { DATE_STRIP_DAY_HEIGHT, type DateStripContract } from '@lucasfeitosatech/design-core';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, type ScrollViewInstance, View } from 'react-native';
+import { Glyph } from '../internal/Glyph';
 import { useReduceMotion } from '../internal/useReduceMotion';
 import { Text } from '../Text';
 import { useTheme } from '../theme/ThemeProvider';
@@ -11,9 +12,6 @@ export type DateStripProps = DateStripContract;
 /**
  * A week to move between. The dot marks a day that has something in it, and it is never the only
  * signal: each day's assistive label says so in words, because a 4 pt dot is not information.
- *
- * The step controls are text glyphs — the system ships no icon set, and this row has to work before
- * an application picks one.
  *
  * A day keeps its 44 pt width instead of sharing what the steps leave: when the week does not fit
  * the strip scrolls, because a day cell that shrinks to 39 pt is a target a finger misses.
@@ -52,7 +50,7 @@ export function DateStrip({
 
   return (
     <View style={styles.strip}>
-      <Step glyph="‹" label={previousLabel} onPress={onPrevious} />
+      <Step mark="chevronLeft" label={previousLabel} onPress={onPrevious} />
       <ScrollView
         ref={scroll}
         horizontal
@@ -87,7 +85,7 @@ export function DateStrip({
               <Text size="xs" maxFontSizeMultiplier={1.2} style={{ color: on ? palette.onAccent : palette.textTertiary }}>
                 {day.weekday}
               </Text>
-              <Text size="base" weight="medium" mono maxFontSizeMultiplier={1.2} style={{ color: on ? palette.onAccent : palette.text }}>
+              <Text size="base" weight="semibold" mono maxFontSizeMultiplier={1.2} style={{ color: on ? palette.onAccent : palette.text }}>
                 {day.day}
               </Text>
               <View
@@ -100,12 +98,13 @@ export function DateStrip({
           );
         })}
       </ScrollView>
-      <Step glyph="›" label={nextLabel} onPress={onNext} disabled={nextDisabled} />
+      <Step mark="chevronRight" label={nextLabel} onPress={onNext} disabled={nextDisabled} />
     </View>
   );
 }
 
-function Step({ glyph, label, onPress, disabled = false }: { glyph: string; label: string; onPress?: () => void; disabled?: boolean }) {
+function Step({ mark, label, onPress, disabled = false }: { mark: 'chevronLeft' | 'chevronRight'; label: string; onPress?: () => void; disabled?: boolean }) {
+  const { palette } = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
@@ -115,9 +114,7 @@ function Step({ glyph, label, onPress, disabled = false }: { glyph: string; labe
       onPress={onPress}
       style={[styles.step, disabled || !onPress ? styles.disabled : null]}
     >
-      <Text size="xl" tone="secondary">
-        {glyph}
-      </Text>
+      <Glyph name={mark} size={20} color={palette.textSecondary} />
     </Pressable>
   );
 }

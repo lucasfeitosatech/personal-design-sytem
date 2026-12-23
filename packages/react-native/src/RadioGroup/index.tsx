@@ -44,7 +44,7 @@ export function RadioGroup({ value, onValueChange, options, label, hideLabel = f
               <View style={styles.labels}>
                 <Text size="base">{option.label}</Text>
                 {option.description ? (
-                  <Text size="xs" tone="tertiary">
+                  <Text size="sm" tone="tertiary">
                     {option.description}
                   </Text>
                 ) : null}

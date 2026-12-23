@@ -38,7 +38,7 @@ export function SkeletonGroup({ label, card = false, children }: SkeletonGroupPr
       accessibilityRole="progressbar"
       accessibilityLabel={label}
       accessibilityState={{ busy: true }}
-      style={[styles.group, card ? [styles.groupCard, { backgroundColor: palette.surface, borderColor: palette.border }] : null]}
+      style={[styles.group, card ? [styles.groupCard, { backgroundColor: palette.surface }] : null]}
     >
       {children}
     </View>

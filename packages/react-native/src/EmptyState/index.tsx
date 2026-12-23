@@ -13,18 +13,13 @@ export function EmptyState({ title, body, tone = 'default', actions }: EmptyStat
   return (
     <View
       accessibilityLiveRegion={isError ? 'polite' : 'none'}
-      style={[
-        styles.empty,
-        isError
-          ? { borderStyle: 'solid', borderColor: palette.overdueBorder, backgroundColor: palette.overdueSoft }
-          : { borderStyle: 'dashed', borderColor: palette.border },
-      ]}
+      style={[styles.empty, { backgroundColor: isError ? palette.overdueSoft : palette.surface }]}
     >
-      <Text size="md" weight="medium" tone={isError ? 'danger' : 'default'}>
+      <Text size="lg" weight="semibold" tone={isError ? 'danger' : 'default'}>
         {title}
       </Text>
       {body ? (
-        <Text size="sm" tone="secondary">
+        <Text size="base" tone="secondary">
           {body}
         </Text>
       ) : null}

@@ -4,7 +4,7 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   line: { borderRadius: radius.sm },
   block: { borderRadius: radius.sm },
-  card: { borderRadius: radius.md },
+  card: { borderRadius: radius.lg },
   group: { gap: space[3] },
-  groupCard: { borderWidth: 1, borderRadius: radius.md, padding: space[4] },
+  groupCard: { borderRadius: radius.lg, padding: 20 },
 });

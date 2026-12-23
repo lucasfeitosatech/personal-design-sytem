@@ -2,16 +2,21 @@ import { toastTimeout, type ToastContract } from '@lucasfeitosatech/design-core'
 import { easing, motion, radius, space, tap } from '@lucasfeitosatech/design-tokens';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
+import { Glyph } from '../internal/Glyph';
+import { springTo } from '../internal/spring';
 import { useReduceMotion } from '../internal/useReduceMotion';
 import { Text } from '../Text';
 import { useTheme } from '../theme/ThemeProvider';
 
 export type ToastProps = ToastContract;
 
+/** How far below its place the toast starts. */
+const ENTER_FROM = 24;
+
 /**
  * A short confirmation above the tab bar.
  *
- * It enters rising 12 pt while it fades in, and leaves falling 8 pt: the toast is mounted when it
+ * It springs up into place while it fades in, and leaves falling 8 pt: the toast is mounted when it
  * is shown, and the application keeps it mounted through `leaving` so the out plays before
  * `onExited` lets it unmount. There is no hover on a device, so the pause the web toast gets does
  * not exist here; the timings are the same otherwise. An error never dismisses itself.
@@ -39,7 +44,7 @@ export function Toast({ message, tone = 'default', actionLabel, actionDisabled =
   // The values start in the off state so a toast that mounts mid-screen never paints settled for
   // a frame before it moves.
   const opacity = useRef(new Animated.Value(0)).current;
-  const offset = useRef(new Animated.Value(12)).current;
+  const offset = useRef(new Animated.Value(ENTER_FROM)).current;
 
   useEffect(() => {
     if (timeout === null) return;
@@ -55,10 +60,7 @@ export function Toast({ message, tone = 'default', actionLabel, actionDisabled =
       return;
     }
     const curve = Easing.bezier(...easing.out);
-    const enter = Animated.parallel([
-      Animated.timing(opacity, { toValue: 1, duration: motion.base, easing: curve, useNativeDriver: true }),
-      Animated.timing(offset, { toValue: 0, duration: motion.base, easing: curve, useNativeDriver: true }),
-    ]);
+    const enter = Animated.parallel([Animated.timing(opacity, { toValue: 1, duration: motion.fast, easing: curve, useNativeDriver: true }), springTo(offset, 0)]);
     enter.start();
     return () => enter.stop();
   }, [reduced, opacity, offset]);
@@ -90,38 +92,39 @@ export function Toast({ message, tone = 'default', actionLabel, actionDisabled =
   }, [leaving, reduced, opacity, offset]);
 
   const isError = tone === 'error';
+  const ink = isError ? palette.onOverdue : palette.bg;
   const hasAction = Boolean(actionLabel) && (Boolean(onAction) || actionDisabled);
+  const scale = offset.interpolate({ inputRange: [0, ENTER_FROM], outputRange: [1, 0.96], extrapolate: 'clamp' });
   return (
     <Animated.View
       accessibilityLiveRegion={isError ? 'assertive' : 'polite'}
-      style={[styles.toast, hasAction ? styles.toastWithAction : null, { backgroundColor: isError ? palette.overdue : palette.text, opacity, transform: [{ translateY: offset }] }]}
+      style={[styles.toast, { backgroundColor: isError ? palette.overdue : palette.text, opacity, transform: [{ translateY: offset }, { scale }] }]}
     >
-      <Text size="md" style={[styles.message, { color: isError ? palette.onOverdue : palette.bg }]}>
+      <Text size="md" weight="medium" style={[styles.message, { color: ink }]}>
         {message}
       </Text>
-      {hasAction ? (
-        // The action and the close share the second line: on one the action would eat the
-        // message's width, and a message with no width is a toast that cannot be read.
-        <View style={styles.actionRow}>
-          <Pressable onPress={actionDisabled ? undefined : onAction} accessibilityRole="button" accessibilityState={{ disabled: actionDisabled }} disabled={actionDisabled} hitSlop={8}>
-            <Text size="md" weight="semibold" style={{ color: isError ? palette.onOverdue : palette.bg, opacity: actionDisabled ? 0.55 : 1 }}>
-              {actionLabel}
-            </Text>
-          </Pressable>
-          {onDismiss ? (
-            <Pressable onPress={onDismiss} accessibilityRole="button" accessibilityLabel={dismissLabel} style={styles.close}>
-              <Text size="lg" style={{ color: isError ? palette.onOverdue : palette.bg }}>
-                ×
+      {hasAction || onDismiss ? (
+        <View style={styles.controls}>
+          {hasAction ? (
+            <Pressable
+              onPress={actionDisabled ? undefined : onAction}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: actionDisabled }}
+              disabled={actionDisabled}
+              hitSlop={6}
+              style={({ pressed }) => [styles.action, { borderColor: ink, opacity: actionDisabled ? 0.55 : pressed ? 0.7 : 1 }]}
+            >
+              <Text size="md" weight="semibold" style={{ color: ink }}>
+                {actionLabel}
               </Text>
             </Pressable>
           ) : null}
+          {onDismiss ? (
+            <Pressable onPress={onDismiss} accessibilityRole="button" accessibilityLabel={dismissLabel} style={styles.close}>
+              <Glyph name="close" size={18} color={ink} />
+            </Pressable>
+          ) : null}
         </View>
-      ) : onDismiss ? (
-        <Pressable onPress={onDismiss} accessibilityRole="button" accessibilityLabel={dismissLabel} style={styles.close}>
-          <Text size="lg" style={{ color: isError ? palette.onOverdue : palette.bg }}>
-            ×
-          </Text>
-        </Pressable>
       ) : null}
     </Animated.View>
   );
@@ -137,12 +140,10 @@ export function ToastRegion({ children, tabBar = 0, safeBottom = 0 }: { children
 
 const styles = StyleSheet.create({
   region: { position: 'absolute', left: space[4], right: space[4], gap: space[2] },
-  toast: { flexDirection: 'row', alignItems: 'center', gap: space[3], paddingVertical: space[3], paddingHorizontal: space[4], borderRadius: radius.md },
-  // With an action the message owns the first line in full; the action and the close settle on
-  // the second, right-aligned.
-  toastWithAction: { flexDirection: 'column', alignItems: 'stretch' },
-  actionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: space[3], marginTop: space[2] },
-  message: { flex: 1 },
-  // The glyph stays 17 pt; the region around it grows to the touch target.
+  toast: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', minHeight: 56, gap: space[2], paddingVertical: space[2], paddingLeft: 18, paddingRight: space[2], borderRadius: radius.md },
+  // The message takes what the controls leave; when larger type leaves too little, they go under it.
+  message: { flexGrow: 1, flexShrink: 1, flexBasis: 150 },
+  controls: { flexDirection: 'row', alignItems: 'center', marginLeft: 'auto' },
+  action: { minHeight: 36, justifyContent: 'center', paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1 },
   close: { width: tap, height: tap, alignItems: 'center', justifyContent: 'center' },
 });

@@ -2,7 +2,7 @@ import type { ModalContract } from '@lucasfeitosatech/design-core';
 import { space } from '@lucasfeitosatech/design-tokens';
 import { StyleSheet, View } from 'react-native';
 import { Button } from '../Button';
-import { Sheet } from '../internal/Sheet';
+import { Sheet } from '../Sheet';
 import { Text } from '../Text';
 
 export type ModalProps = ModalContract & {
@@ -19,12 +19,13 @@ export type ModalProps = ModalContract & {
  */
 export function Modal({ open, title, body, primaryAction, secondaryAction, onClose, alert = false, safeBottom }: ModalProps) {
   return (
-    <Sheet open={open} onRequestClose={onClose} safeBottom={safeBottom} accessibilityLabel={title} alert={alert}>
-      <View style={styles.content}>
-        <Text size="lg" weight="semibold" accessibilityRole="header">
-          {title}
-        </Text>
-        {body ? typeof body === 'string' ? <Text size="base" tone="secondary">{body}</Text> : body : null}
+    <Sheet
+      open={open}
+      onRequestClose={onClose}
+      safeBottom={safeBottom}
+      accessibilityLabel={title}
+      alert={alert}
+      footer={
         <View style={styles.actions}>
           <Button variant={primaryAction.variant ?? (alert ? 'danger' : 'primary')} loading={primaryAction.loading} disabled={primaryAction.disabled} onPress={primaryAction.disabled ? undefined : primaryAction.onPress} block>
             {primaryAction.label}
@@ -35,13 +36,20 @@ export function Modal({ open, title, body, primaryAction, secondaryAction, onClo
             </Button>
           ) : null}
         </View>
+      }
+    >
+      <View style={styles.content}>
+        <Text size="xl" weight="bold" accessibilityRole="header">
+          {title}
+        </Text>
+        {body ? typeof body === 'string' ? <Text size="base" tone="secondary">{body}</Text> : body : null}
       </View>
     </Sheet>
   );
 }
 
 const styles = StyleSheet.create({
-  // The app's sheet rhythm (planner, 04/11/2026): blocks 24 apart, actions 12 apart and a step away.
-  content: { gap: space[5] },
-  actions: { gap: space[3], marginTop: space[2] },
+  // The app's sheet rhythm (planner, 04/11/2026): actions stacked, a step away from what they decide.
+  content: { gap: space[3] },
+  actions: { gap: space[2] },
 });

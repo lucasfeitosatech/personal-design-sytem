@@ -1,6 +1,7 @@
 import { nativeText, radius, space } from '@lucasfeitosatech/design-tokens';
 import { StyleSheet, type KeyboardTypeOptions } from 'react-native';
 import type { InputMode } from '@lucasfeitosatech/design-core';
+import { fontFamily } from '../Text/styles';
 
 /** Matches --ds-motion-fast, so the label lifts at the same speed on both platforms. */
 export const FLOAT_DURATION = 150;
@@ -46,8 +47,11 @@ export const styles = StyleSheet.create({
   /** The row: prefix, input and suffix share one centre line, centred in the frame. */
   row: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space[2] },
   /** Invisible twin of the raised label; it only measures the width the notch must open to. */
-  measure: { position: 'absolute', left: 0, top: 0, opacity: 0 },
+  measure: { position: 'absolute', left: 0, top: 0, opacity: 0, fontFamily: fontFamily('regular', false) },
   /** Absolute over the frame; it crosses the stroke the outline notches out around it. */
-  label: { position: 'absolute', zIndex: 1 },
-  input: { flex: 1, minWidth: 0, padding: 0, fontSize: nativeText.base },
+  label: { position: 'absolute', zIndex: 1, fontFamily: fontFamily('regular', false) },
+  // A field takes its family here: React Native has no cascade, and without it the entry is the only
+  // text of the screen in the system font.
+  input: { flex: 1, minWidth: 0, padding: 0, fontSize: nativeText.base, fontFamily: fontFamily('regular', false) },
+  figures: { fontFamily: fontFamily('medium', true), fontVariant: ['tabular-nums'] },
 });

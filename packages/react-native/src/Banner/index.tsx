@@ -18,11 +18,11 @@ export function Banner({ tone = 'warning', title, body, actions, icon }: BannerP
     <View
       accessibilityRole="alert"
       accessibilityLiveRegion="polite"
-      style={[styles.banner, { borderColor: palette[token.border], backgroundColor: palette[token.background] }]}
+      style={[styles.banner, { backgroundColor: palette[token.background] }]}
     >
       {icon ? <View style={styles.icon}>{icon}</View> : null}
       <View style={styles.main}>
-        <Text size="md" weight="medium" maxFontSizeMultiplier={1.2}>
+        <Text size="md" weight="semibold" maxFontSizeMultiplier={1.2}>
           {title}
         </Text>
         {typeof body === 'string' ? (

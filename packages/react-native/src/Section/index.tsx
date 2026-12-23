@@ -7,29 +7,29 @@ import { styles } from './styles';
 
 export type SectionProps = Omit<ViewProps, 'children'> & SectionContract;
 
-/**
- * A titled block. Sentence case heading, mono meta on the right, one quiet action (D-18).
- * `card` frames the block; `plain` opens it, separated from the previous one by a hairline.
- */
+/** A titled block. Sentence case heading, its count beside it, one quiet action (D-18). */
 export function Section({ title, meta, action, variant = 'card', style, children, ...rest }: SectionProps) {
   const { palette } = useTheme();
-  const plain = variant === 'plain';
+  // A figure is set as text on the title's line; anything drawn (a ring, a chip) is centred on it.
+  const written = typeof meta === 'string' || typeof meta === 'number';
   const header = (
     <View style={styles.header}>
-      <View style={styles.heading}>
-        <Text size={plain ? 'lg' : 'md'} weight={plain ? 'medium' : 'semibold'} style={plain ? styles.plainTitle : undefined} accessibilityRole="header">
+      <View style={[styles.heading, written ? null : styles.centred]}>
+        <Text size="lg" weight="semibold" accessibilityRole="header">
           {title}
         </Text>
-        {meta !== undefined && meta !== null ? (
-          <Text size="xs" tone="tertiary" mono>
+        {written ? (
+          <Text size="sm" tone="tertiary" mono>
             {meta}
           </Text>
-        ) : null}
+        ) : (
+          meta ?? null
+        )}
       </View>
       {action ? <View style={styles.action}>{action}</View> : null}
     </View>
   );
-  if (plain) {
+  if (variant === 'plain') {
     return (
       <View style={[styles.section, styles.plain, { borderTopColor: palette.border }, style]} {...rest}>
         {header}

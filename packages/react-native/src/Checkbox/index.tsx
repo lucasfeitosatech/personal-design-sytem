@@ -1,9 +1,10 @@
 import type { CheckboxContract } from '@lucasfeitosatech/design-core';
 import { Pressable, View } from 'react-native';
 import { CheckMark, PopMark, useTurnedOn } from '../internal/CheckMark';
+import { Glyph } from '../internal/Glyph';
 import { Text } from '../Text';
 import { useTheme } from '../theme/ThemeProvider';
-import { styles } from './styles';
+import { BOX, styles } from './styles';
 
 export type CheckboxProps = CheckboxContract;
 
@@ -12,7 +13,7 @@ export type CheckboxProps = CheckboxContract;
  * `checked` state of `"mixed"` is what makes a screen reader say "partially checked"; a boolean
  * cannot express it.
  */
-export function Checkbox({ checked, onCheckedChange, label, description, disabled, error }: CheckboxProps) {
+export function Checkbox({ checked, onCheckedChange, label, description, disabled, error, strike = false }: CheckboxProps) {
   const { palette } = useTheme();
   const on = checked === true || checked === 'indeterminate';
   const borderColor = error ? palette.overdue : on ? palette.accent : palette.pending;
@@ -33,21 +34,21 @@ export function Checkbox({ checked, onCheckedChange, label, description, disable
         <PopMark
           key={turnCount}
           animate={turnCount > 0}
-          size={20}
+          size={BOX}
           style={[styles.box, { borderColor, backgroundColor: on ? palette.accent : palette.surface }]}
         >
           {checked === 'indeterminate' ? (
-            <Text size="sm" weight="semibold" style={{ color: palette.onAccent }}>
-              –
-            </Text>
+            <Glyph name="minus" size={16} color={palette.onAccent} weight={3} />
           ) : checked === true ? (
             <CheckMark animate={turnCount > 0} color={palette.onAccent} />
           ) : null}
         </PopMark>
         <View style={styles.labels}>
-          <Text size="base">{label}</Text>
+          <Text size="base" tone={strike && checked === true ? 'tertiary' : 'default'} style={strike && checked === true ? styles.struck : null}>
+            {label}
+          </Text>
           {description ? (
-            <Text size="xs" tone="tertiary">
+            <Text size="sm" tone="tertiary">
               {description}
             </Text>
           ) : null}

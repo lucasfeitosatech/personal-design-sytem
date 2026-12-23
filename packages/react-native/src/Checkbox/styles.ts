@@ -1,11 +1,14 @@
-import { radius, space } from '@lucasfeitosatech/design-tokens';
+import { space, tap } from '@lucasfeitosatech/design-tokens';
 import { StyleSheet } from 'react-native';
+
+export const BOX = 24;
 
 export const styles = StyleSheet.create({
   wrap: { gap: space[1] },
-  row: { flexDirection: 'row', alignItems: 'flex-start', gap: space[3], minHeight: 44 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space[3], minHeight: tap },
   disabled: { opacity: 0.55 },
-  box: { marginTop: 2, borderWidth: 1, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center' },
+  box: { borderWidth: 1.5, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
+  struck: { textDecorationLine: 'line-through' },
   labels: { flex: 1, gap: 2 },
-  error: { marginLeft: 20 + space[3] },
+  error: { marginLeft: BOX + space[3] },
 });
