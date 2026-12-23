@@ -26,6 +26,9 @@ export type TabBarContract = {
   active: string;
   onChange: (key: string) => void;
   safeBottom?: number;
+  /** One control at the end of the bar, beside the sections: what is added from anywhere. In the bar
+   * it never covers a row, which a floating button does. */
+  action?: ReactNode;
 };
 
 export type AppBarAction = {
@@ -41,13 +44,15 @@ export type AppBarAction = {
  * back control in the accent and, when `large`, the title at 2xl underneath; Android draws a 64 dp
  * bar with the title at xl beside the back arrow and no large title.
  *
- * `backLabel` is the previous screen's name. iOS shows it beside the chevron, Android announces it.
+ * `backLabel` is the previous screen's name, announced by the way back. With `closes` the screen is one
+ * laid over another, a form: the control is a cross and `backLabel` is its whole name ("Cancelar").
  */
 export type AppBarContract = {
   title: string;
   subtitle?: ReactNode;
   backLabel?: string;
   onBack?: () => void;
+  closes?: boolean;
   actions?: AppBarAction[];
   /** Root screens of a stack. Ignored on Android, which has no large title. */
   large?: boolean;
@@ -77,7 +82,7 @@ export type ListRowContract = {
 };
 
 /** Minimum row height in points. A row is one target, not a label with a target inside it. */
-export const LIST_ROW_MIN_HEIGHT = 52;
+export const LIST_ROW_MIN_HEIGHT = 60;
 
 /** Bar heights per platform, in points. The web token (60) describes a browser and does not apply. */
 export const TAB_BAR_HEIGHT = { ios: 60, android: 80 } as const;

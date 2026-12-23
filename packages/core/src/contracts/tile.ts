@@ -12,9 +12,9 @@ export type TileState = (typeof TILE_STATES)[number];
  * and not only in colour.
  */
 export const TILE_STATE_TOKEN = {
-  idle: { background: 'surface', border: 'border', mark: null, half: false },
-  done: { background: 'accentSoft', border: 'accentBorder', mark: 'accent', half: false },
-  partial: { background: 'surface', border: 'border', mark: 'accent', half: true },
+  idle: { background: 'surfaceMuted', border: 'borderSoft', mark: null, half: false },
+  done: { background: 'accentSoft', border: 'accentSoft', mark: 'accent', half: false },
+  partial: { background: 'surfaceMuted', border: 'borderSoft', mark: 'accent', half: true },
   muted: { background: 'surfaceRaised', border: 'border', mark: 'skipped', half: false },
 } as const satisfies Record<TileState, { background: string; border: string; mark: string | null; half: boolean }>;
 

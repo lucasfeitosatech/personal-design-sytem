@@ -9,6 +9,8 @@ export type SwitchContract = {
   onCheckedChange: (checked: boolean) => void;
   /** Always present. A switch with no label is unreadable to a screen reader. */
   label: string;
+  /** Announced, not drawn: the row the switch sits in already names it. */
+  hideLabel?: boolean;
   /** One line explaining the consequence, not repeating the label. */
   description?: ReactNode;
   disabled?: boolean;
@@ -25,4 +27,6 @@ export type CheckboxContract = {
   disabled?: boolean;
   /** Announced, and paints the control. */
   error?: string;
+  /** An item of a list of things to do: checked, its words step back and are struck through. */
+  strike?: boolean;
 };

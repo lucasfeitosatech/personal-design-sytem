@@ -17,6 +17,7 @@ export * from './contracts/navigation';
 export * from './contracts/feedback';
 export * from './contracts/tile';
 export * from './contracts/quote';
+export * from './contracts/day-tile';
 export * from './contracts/row';
 export * from './contracts/date-strip';
 export * from './contracts/ai';

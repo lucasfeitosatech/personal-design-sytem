@@ -1,11 +1,15 @@
-/** Cards and sections: a bordered surface, never a shadow (the system separates by luminance). */
-export const SURFACE_TONES = ['default', 'raised', 'muted'] as const;
+/**
+ * Cards and sections: a surface lighter than the ground it sits on, with no outline (0.15).
+ * `hero` is the one dark panel of a screen, for its main figure; it takes the `onHero` text tones.
+ */
+export const SURFACE_TONES = ['default', 'raised', 'muted', 'hero'] as const;
 export type SurfaceTone = (typeof SURFACE_TONES)[number];
 
 export const SURFACE_TONE_TOKEN = {
   default: 'surface',
   raised: 'surfaceRaised',
   muted: 'surfaceMuted',
+  hero: 'hero',
 } as const satisfies Record<SurfaceTone, string>;
 
 export type CardContract = {
