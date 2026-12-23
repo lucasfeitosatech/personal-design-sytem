@@ -9,7 +9,7 @@
   border: none; border-radius: var(--ds-radius-sm);
   background: transparent; cursor: pointer;
 }
-.day:hover:not(.on) { background: var(--ds-color-surface-raised); }
+@media (hover: hover) { .day:hover:not(.on) { background: var(--ds-color-surface-raised); } }
 .day:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
 .cell { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 
@@ -32,6 +32,6 @@
   background: transparent; cursor: pointer;
   color: var(--ds-color-text-secondary); font-size: var(--ds-text-xl); line-height: 1;
 }
-.step:hover:not(:disabled) { background: var(--ds-color-surface-raised); }
+@media (hover: hover) { .step:hover:not(:disabled) { background: var(--ds-color-surface-raised); } }
 .step:disabled { cursor: not-allowed; opacity: 0.4; }
 .step:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }

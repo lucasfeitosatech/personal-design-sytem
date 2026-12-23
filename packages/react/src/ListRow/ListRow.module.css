@@ -1,14 +1,22 @@
 .row {
+  position: relative;
   display: flex; align-items: center; gap: var(--ds-space-3);
   width: 100%;
-  min-height: 52px; /* Mirrors LIST_ROW_MIN_HEIGHT in design-core. Change both together. */
-  padding: var(--ds-space-2) 0;
+  min-height: 60px; /* Mirrors LIST_ROW_MIN_HEIGHT in design-core. Change both together. */
+  padding: 10px 0;
   background: none; border: none;
   font: inherit; color: inherit; text-align: left;
 }
-.interactive { cursor: pointer; transition: background var(--ds-motion-fast); }
-.interactive:hover:not(:disabled) { background: var(--ds-color-surface-raised); }
-.interactive:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+.interactive { cursor: pointer; }
+/* The hover answers a little past the text on each side, so the words never touch its edge. */
+.interactive::before {
+  content: ''; position: absolute; inset: 2px -12px; z-index: 0; border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface-muted); opacity: 0; transition: opacity var(--ds-motion-fast);
+}
+.interactive > * { position: relative; z-index: 1; }
+@media (hover: hover) { .interactive:hover:not(:disabled)::before { opacity: 1; } }
+@media (hover: hover) { .interactive:hover:not(:disabled) .chevron { transform: translateX(3px); color: var(--ds-color-text-secondary); } }
+.interactive:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; border-radius: var(--ds-radius-sm); }
 .row:disabled, .disabled { cursor: not-allowed; opacity: 0.55; }
 
 .split { display: flex; align-items: center; gap: var(--ds-space-2); }
@@ -16,15 +24,13 @@
 .trailing { flex: none; display: inline-flex; align-items: center; }
 
 .icon {
-  flex: none; width: 32px; height: 32px;
+  flex: none; width: 36px; height: 36px;
   display: inline-flex; align-items: center; justify-content: center;
-  background: var(--ds-color-surface-raised); border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-accent-soft); color: var(--ds-color-accent); border-radius: var(--ds-radius-sm);
 }
 .main { flex: 1 1 0%; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .meta { flex: none; }
-.chevron {
-  flex: none; color: var(--ds-color-text-tertiary);
-  font-size: var(--ds-text-lg); line-height: 1;
-}
+.chevron { flex: none; display: inline-flex; color: var(--ds-color-text-tertiary); transition: transform var(--ds-motion-fast) var(--ds-ease-out), color var(--ds-motion-fast); }
 
 .list > * + * { border-top: 1px solid var(--ds-color-border-soft); }
+@media (prefers-reduced-motion: reduce) { .chevron, .interactive::before { transition: none; } }

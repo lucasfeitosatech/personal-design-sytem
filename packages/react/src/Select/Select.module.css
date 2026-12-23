@@ -2,29 +2,54 @@
 .frame {
   display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-2);
   width: 100%; min-height: 56px; padding: 0 var(--ds-space-3);
-  border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-sm);
+  border: none; border-radius: var(--ds-radius-sm);
   background: var(--ds-color-surface); cursor: pointer; text-align: left;
+}
+.frame:focus-visible { outline: none; }
+.disabled { background: var(--ds-color-surface-raised); cursor: not-allowed; opacity: 0.55; }
+
+/* The same frame as TextField, so the two line up side by side: the border is a fieldset, and its
+   legend cuts the notch the label sits in. There is always a value or a hint in here, so the label
+   is always up. */
+.outline {
+  position: absolute; inset: -6px 0 0; margin: 0; padding: 0 var(--ds-space-2); pointer-events: none;
+  border: 1px solid var(--ds-color-border-strong); border-radius: var(--ds-radius-sm);
   transition: border-color var(--ds-motion-fast);
 }
-.frame:hover:not(:disabled) { border-color: var(--ds-color-text-tertiary); }
-.frame:focus-visible { outline: none; border-color: var(--ds-color-accent); border-width: 2px; padding: 0 calc(var(--ds-space-3) - 1px); }
-.invalid { border-color: var(--ds-color-overdue); }
-.disabled { background: var(--ds-color-surface-raised); cursor: not-allowed; opacity: 0.55; }
+.bare { inset: 0; }
+.legend { width: auto; height: var(--ds-text-xs); padding: 0; font-family: var(--ds-font-ui); font-size: var(--ds-text-xs); visibility: hidden; white-space: nowrap; }
+.legend > span { padding: 0 4px; }
+.label {
+  position: absolute; z-index: 1; left: var(--ds-space-3); top: 0; margin-left: -4px; padding: 0 4px; transform: translateY(-50%);
+  max-width: calc(100% - var(--ds-space-5)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none;
+  font-family: var(--ds-font-ui); font-size: var(--ds-text-xs); color: var(--ds-color-text-tertiary);
+  transition: color var(--ds-motion-fast);
+}
+@media (hover: hover) { .frame:hover ~ .outline { border-color: var(--ds-color-text-secondary); } }
+.frame:disabled ~ .outline { border-color: var(--ds-color-border); }
+.frame:focus-visible ~ .outline,
+.frame[aria-expanded='true'] ~ .outline { border-color: var(--ds-color-accent); border-width: 2px; padding: 0 calc(var(--ds-space-2) - 1px); }
+.frame:focus-visible ~ .label,
+.frame[aria-expanded='true'] ~ .label { color: var(--ds-color-accent); }
+.root .invalid ~ .outline { border-color: var(--ds-color-overdue); }
+.root .invalid ~ .label { color: var(--ds-color-overdue); }
 .value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.chevron { color: var(--ds-color-text-tertiary); transition: transform var(--ds-motion-fast); }
+.chevron { flex: none; display: inline-flex; color: var(--ds-color-text-tertiary); transition: transform var(--ds-motion-base) var(--ds-ease-out); }
 .chevronOpen { transform: rotate(180deg); }
 .list {
-  position: absolute; z-index: 40; top: calc(100% + 4px); left: 0; right: 0;
-  margin: 0; padding: var(--ds-space-1); list-style: none; max-height: 280px; overflow-y: auto;
+  position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; right: 0;
+  margin: 0; padding: 6px; list-style: none; max-height: 300px; overflow-y: auto; overscroll-behavior: contain;
   background: var(--ds-color-surface); border: 1px solid var(--ds-color-border);
   border-radius: var(--ds-radius-md); box-shadow: var(--ds-shadow-overlay);
+  transform-origin: top; animation: ds-select-in var(--ds-motion-fast) var(--ds-ease-out) both;
 }
+@keyframes ds-select-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
 .row {
   display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-2);
-  min-height: 36px; padding: 0 var(--ds-space-2); border-radius: var(--ds-radius-sm); cursor: pointer;
+  min-height: var(--ds-tap); padding: 6px 10px; border-radius: var(--ds-radius-sm); cursor: pointer;
 }
 /* The keyboard-active row, which is not the selected one. */
 .active { background: var(--ds-color-surface-raised); }
 .rowDisabled { opacity: 0.55; cursor: not-allowed; }
-.check { color: var(--ds-color-accent); font-weight: 600; }
-@media (prefers-reduced-motion: reduce) { .chevron { transition: none; } }
+.check { flex: none; display: inline-flex; color: var(--ds-color-accent); }
+@media (prefers-reduced-motion: reduce) { .chevron { transition: none; } .list { animation: none; } }

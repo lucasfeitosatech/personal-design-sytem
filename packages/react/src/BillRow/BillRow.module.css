@@ -1,25 +1,58 @@
 .row {
-  display: flex; align-items: center; gap: var(--ds-space-3);
-  min-height: 60px; /* Mirrors BILL_ROW_MIN_HEIGHT in design-core. Change both together. */
-  padding: var(--ds-space-2) 0;
+  position: relative; display: flex; align-items: center; gap: var(--ds-space-3);
+  min-height: 68px; /* Mirrors BILL_ROW_MIN_HEIGHT in design-core. Change both together. */
+  padding: 10px 0;
 }
+/* Two lines: the name against the figure, then everything else with the full width to itself. */
 .main { flex: 1 1 0%; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.metaRow { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ds-space-2); }
-.amount { flex: none; white-space: nowrap; text-align: right; }
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--ds-space-3); }
+.name { min-width: 0; line-height: 1.3; overflow-wrap: anywhere; }
+.amount { flex: none; white-space: nowrap; text-align: right; line-height: 1.3; }
+/* One sentence that runs onto a second line if it has to. Nothing here is ever cut. */
+.metaRow { min-width: 0; line-height: 1.4; text-wrap: pretty; }
+.metaRow > * + * { margin-left: 6px; }
+.when + .meta::before { content: '·'; margin-right: 6px; }
 
+/* The row as a target: a button under everything, a little wider than the text so its ground never
+   touches the words. What stands over it lets the press through, except the control. */
+.body {
+  position: absolute; inset: 0 -12px; padding: 0; border: none; border-radius: var(--ds-radius-md); background: transparent; cursor: pointer;
+  /* Coming back to a row stops short of the bars of a phone. */
+  scroll-margin-block: 120px; transition: background-color var(--ds-motion-fast);
+}
+.opens > :not(.body) { position: relative; pointer-events: none; }
+.opens > .action { pointer-events: auto; }
+.body:active:not(:disabled) { transform: none; background: var(--ds-color-surface-raised); }
+.body:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: -2px; }
+.chevron { flex: none; margin-right: -4px; fill: none; stroke: var(--ds-color-text-tertiary); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--ds-motion-fast) var(--ds-ease-out); }
+@media (hover: hover) {
+  .body:hover { background: var(--ds-color-surface-muted); }
+  .opens:hover .chevron { transform: translateX(2px); }
+}
+
+/* The control is the check itself: an empty ring waits, a filled one is done. The ring is the
+   visual; the button around it keeps the touch target and hangs over the row's edge. */
 .action {
   flex: none;
   display: inline-flex; align-items: center; justify-content: center;
-  width: var(--ds-tap); height: var(--ds-tap);
-  border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-sm);
-  background: var(--ds-color-surface); cursor: pointer;
+  width: var(--ds-tap); height: var(--ds-tap); margin: 0 -8px;
+  border: none; background: transparent; padding: 0; cursor: pointer; border-radius: var(--ds-radius-pill);
 }
-.action:hover:not(:disabled) { background: var(--ds-color-surface-raised); }
-.action.done { background: var(--ds-color-paid-soft); border-color: var(--ds-color-accent-border); }
-.action:disabled { cursor: not-allowed; opacity: 0.55; }
-.action:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
-.glyph { color: var(--ds-color-accent); font-size: var(--ds-text-lg); line-height: 1; }
+.ring {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px;
+  border: 1.5px solid var(--ds-color-pending); border-radius: var(--ds-radius-pill);
+  color: transparent;
+  transition: background-color var(--ds-motion-fast), border-color var(--ds-motion-fast), color var(--ds-motion-fast);
+}
+@media (hover: hover) { .action:hover:not([aria-disabled]) .ring { background: var(--ds-color-accent-soft); border-color: var(--ds-color-accent); color: var(--ds-color-accent); } }
+.action.done .ring { background: var(--ds-color-accent); border-color: var(--ds-color-accent); color: var(--ds-color-on-accent); }
+@media (hover: hover) { .action.done:hover:not([aria-disabled]) .ring { background: var(--ds-color-accent-hover); border-color: var(--ds-color-accent-hover); color: var(--ds-color-on-accent); } }
+.action[aria-disabled] { cursor: default; }
+.action[aria-disabled]:not(.done) .ring { opacity: 0.55; }
+.action:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: -4px; }
 
 /* The row is settled: the name and the figure read quieter, the row stays legible. */
 .muted .name, .muted .amount { color: var(--ds-color-text-secondary); }
+/* On a narrow phone one step down keeps a two-word name beside a four-digit figure. */
+@media (max-width: 420px) { .name, .amount { font-size: var(--ds-text-md); } }

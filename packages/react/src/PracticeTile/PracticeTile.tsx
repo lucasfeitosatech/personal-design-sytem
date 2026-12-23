@@ -40,11 +40,11 @@ export function PracticeTile({ label, meta, state = 'idle', onPress, disabled = 
         ) : null}
       </span>
       <span className={styles.labels}>
-        <Text size="base" weight="medium" lines={2}>
+        <Text size="md" weight="semibold" lines={2}>
           {label}
         </Text>
         {meta ? (
-          <Text size="xs" tone="tertiary" mono>
+          <Text size="xs" tone={state === 'done' ? 'secondary' : 'tertiary'} mono>
             {meta}
           </Text>
         ) : null}
@@ -54,8 +54,8 @@ export function PracticeTile({ label, meta, state = 'idle', onPress, disabled = 
 }
 
 /**
- * The two-column grid the tiles sit in. It owns the gap and the group announcement; a tile never
- * knows how many neighbours it has. Tiles wrap rather than shrink, so 120 % type costs a row and
+ * The grid the tiles sit in: two columns on a phone, three where they fit. It owns the gap and the
+ * group announcement; a tile never knows how many neighbours it has. Tiles wrap rather than shrink, so 120 % type costs a row and
  * never a truncated name.
  */
 export function TileGrid({ label, children }: TileGridProps) {

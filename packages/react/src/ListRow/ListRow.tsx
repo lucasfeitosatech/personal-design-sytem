@@ -28,17 +28,17 @@ export function ListRow({ label, icon, meta, detail, trailing, onPress, disabled
         </span>
       ) : null}
       <span className={styles.main}>
-        <Text size="base" lines={2}>
+        <Text size="base" weight="medium" lines={2}>
           {label}
         </Text>
         {detail ? (
-          <Text size="xs" tone="secondary" lines={2}>
+          <Text size="sm" tone="secondary" lines={2}>
             {detail}
           </Text>
         ) : null}
       </span>
       {meta !== undefined && meta !== null ? (
-        <Text size="xs" tone="tertiary" mono className={styles.meta}>
+        <Text size="md" tone="secondary" mono className={styles.meta}>
           {meta}
         </Text>
       ) : null}
@@ -73,7 +73,9 @@ function trailingNode(trailing: ListRowProps['trailing']): ReactNode {
   if (trailing === 'chevron' || trailing === undefined) {
     return (
       <span className={styles.chevron} aria-hidden="true">
-        ›
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M7 4.5L11.5 9 7 13.5" />
+        </svg>
       </span>
     );
   }

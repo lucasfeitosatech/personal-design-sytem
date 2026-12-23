@@ -12,7 +12,7 @@ export type CheckboxProps = CheckboxContract;
  * `indeterminate` has no HTML attribute: it exists only as a DOM property, so it is set through a
  * ref on every render. Without that the parent box of a partially checked group looks unchecked.
  */
-export function Checkbox({ checked, onCheckedChange, label, description, disabled, error }: CheckboxProps) {
+export function Checkbox({ checked, onCheckedChange, label, description, disabled, error, strike = false }: CheckboxProps) {
   const id = useId();
   const ref = useRef<HTMLInputElement>(null);
   // Only marks that happen after mount draw and pop: a form that loads checked paints settled.
@@ -54,7 +54,9 @@ export function Checkbox({ checked, onCheckedChange, label, description, disable
             ) : null}
           </span>
           <span className={styles.labels}>
-            <Text size="base">{label}</Text>
+            <Text size="base" tone={strike && checked === true ? 'tertiary' : 'default'} className={strike && checked === true ? styles.struck : undefined}>
+              {label}
+            </Text>
             {description ? (
               <Text as="span" id={descriptionId} size="xs" tone="tertiary">
                 {description}

@@ -1,19 +1,26 @@
 .panel {
   display: flex; flex-direction: column; gap: var(--ds-space-2);
-  padding: var(--ds-space-3);
-  background: var(--ds-color-surface-muted);
-  border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-md);
+  padding: var(--ds-space-4);
+  background: var(--ds-color-accent-tint);
+  border: 1px solid transparent; border-radius: var(--ds-radius-md);
 }
-.dashed { border-style: dashed; }
+.dashed { background: var(--ds-color-surface-muted); }
 .header { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-2); }
 .busy { display: flex; align-items: center; gap: var(--ds-space-2); }
 .exclaim { color: var(--ds-color-text-tertiary); }
 
 .action {
-  display: inline-flex; align-items: center; gap: var(--ds-space-2);
-  min-height: var(--ds-tap); padding: 0 var(--ds-space-1);
-  border: none; background: transparent; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 36px; padding: 0 10px; margin: 0 -10px;
+  border: none; border-radius: var(--ds-radius-sm); background: transparent; color: var(--ds-color-accent); cursor: pointer;
+  transition: background-color var(--ds-motion-fast);
 }
+@media (hover: hover) { .action:hover:not(:disabled) { background: var(--ds-color-accent-soft); } }
+/* Working, the spark breathes: something is being made. */
+.action[aria-busy='true'] .spark { animation: ds-spark 1100ms ease-in-out infinite; }
+@keyframes ds-spark { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.7); opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .action[aria-busy='true'] .spark { animation: none; } }
+@media (pointer: coarse) { .action { min-height: var(--ds-tap); } }
 .action:disabled { cursor: not-allowed; opacity: 0.55; }
 .action:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
-.dot { flex: none; width: 6px; height: 6px; border: 1.5px solid var(--ds-color-accent); border-radius: var(--ds-radius-pill); }
+.spark { flex: none; }

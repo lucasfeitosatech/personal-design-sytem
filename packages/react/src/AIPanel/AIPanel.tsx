@@ -8,7 +8,7 @@ export type AIPanelProps = AIPanelContract;
 export type AIActionProps = AIActionContract;
 
 /**
- * The quiet control that asks for a generation: a small ring and a word, in the accent, never
+ * The quiet control that asks for a generation: a spark and a word, in the accent, never
  * filled. It keeps the 44 pt target through padding rather than through a background, so it does
  * not read as a button competing with the section's own. `loading` blocks interaction and
  * announces busy, like any other control in the system.
@@ -16,8 +16,11 @@ export type AIActionProps = AIActionContract;
 export function AIAction({ label, onPress, loading = false, disabled = false }: AIActionProps) {
   return (
     <button type="button" className={styles.action} disabled={disabled || loading} aria-busy={loading || undefined} onClick={onPress}>
-      <span className={styles.dot} aria-hidden="true" />
-      <Text size="md" weight="medium" tone="accent">
+      <svg className={styles.spark} width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <path d="M7 1.5c.5 3.6 1.9 5 5.5 5.5-3.6.5-5 1.9-5.5 5.5C6.5 8.9 5.1 7.5 1.5 7 5.1 6.5 6.5 5.1 7 1.5z" fill="currentColor" />
+        <path d="M12.5 10.5c.2 1.5.8 2.1 2.3 2.3-1.5.2-2.1.8-2.3 2.3-.2-1.5-.8-2.1-2.3-2.3 1.5-.2 2.1-.8 2.3-2.3z" fill="currentColor" />
+      </svg>
+      <Text size="sm" weight="semibold" tone="accent">
         {label}
       </Text>
     </button>

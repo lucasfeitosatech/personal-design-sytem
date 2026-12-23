@@ -30,7 +30,7 @@ export function AffirmationCard({ text, source, collapsedHint, expanded = false,
   if (!collapsible) {
     return (
       <div className={[styles.card, styles.plain].join(' ')}>
-        <Text as="div" size="lg">
+        <Text as="div" size="lg" weight="medium" className={styles.sentence}>
           {text}
         </Text>
         {sourceRegion}
@@ -42,17 +42,18 @@ export function AffirmationCard({ text, source, collapsedHint, expanded = false,
   return (
     <div className={[styles.card, open ? styles.open : styles.closed].join(' ')}>
       <button type="button" className={styles.disclosure} aria-expanded={expanded} aria-controls={open ? sourceId : undefined} onClick={onToggle}>
-        <Text as="span" size="lg">
+        <Text as="span" size="lg" weight="medium" className={styles.sentence}>
           {text}
         </Text>
-        {!expanded && collapsedHint ? (
-          <span className={styles.hint}>
-            <Text as="span" size="xs" tone="tertiary">
+        {collapsedHint ? (
+          // Open, `aria-expanded` already says it: the words stay on screen only as the way to close.
+          <span className={styles.hint} aria-hidden={expanded || undefined}>
+            <Text as="span" size="sm" weight="medium" tone="secondary">
               {collapsedHint}
             </Text>
-            <span className={styles.chevron} aria-hidden="true">
-              ⌄
-            </span>
+            <svg className={styles.chevron} width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+              <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </span>
         ) : null}
       </button>

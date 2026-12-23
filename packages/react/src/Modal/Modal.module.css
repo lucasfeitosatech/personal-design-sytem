@@ -4,18 +4,18 @@
   animation: ds-scrim-in var(--ds-motion-base) var(--ds-ease-out) both;
 }
 .dialog {
-  display: flex; flex-direction: column; gap: var(--ds-space-3);
+  display: flex; flex-direction: column; gap: var(--ds-space-4);
   width: 100%; max-width: 440px; padding: var(--ds-space-5);
-  background: var(--ds-color-surface); border: 1px solid var(--ds-color-border);
-  border-radius: var(--ds-radius-lg); box-shadow: var(--ds-shadow-overlay);
-  animation: ds-dialog-in var(--ds-motion-base) var(--ds-ease-out) both;
+  background: var(--ds-color-surface);
+  border-radius: 24px; box-shadow: var(--ds-shadow-overlay);
+  animation: ds-dialog-in var(--ds-motion-slow) var(--ds-ease-spring) both;
 }
 @keyframes ds-scrim-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 @keyframes ds-dialog-in {
-  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
   to { opacity: 1; transform: none; }
 }
 @keyframes ds-scrim-out {
@@ -37,10 +37,11 @@
   .scrim, .dialog { animation-name: ds-scrim-in; animation-duration: var(--ds-motion-fast); }
   .scrim.closing, .dialog.closing { animation-name: ds-scrim-out; }
 }
-.body { display: flex; flex-direction: column; gap: var(--ds-space-2); }
-.actions { display: flex; justify-content: flex-end; gap: var(--ds-space-2); margin-top: var(--ds-space-2); flex-wrap: wrap; }
+.body { display: flex; flex-direction: column; gap: var(--ds-space-3); }
+.actions { display: flex; justify-content: flex-end; gap: var(--ds-space-2); margin-top: var(--ds-space-3); flex-wrap: wrap; }
 @media (max-width: 479px) {
   /* Narrow enough that side-by-side actions truncate: stack them, primary first. */
-  .actions { flex-direction: column-reverse; }
+  .scrim { place-items: end center; padding: var(--ds-space-3); }
+  .actions { flex-direction: column-reverse; gap: var(--ds-space-3); }
   .actions > * { width: 100%; }
 }

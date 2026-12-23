@@ -1,5 +1,6 @@
 import type { ModalContract } from '@lucasfeitosatech/design-core';
 import { useEffect, useId, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Button } from '../Button';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { usePresence } from '../internal/usePresence';
@@ -15,6 +16,9 @@ export type ModalProps = ModalContract;
  * that leaks focus back to the page leaves a keyboard user lost behind the scrim. A destructive
  * dialog starts focus on the safe action, so Enter does not confirm the deletion; any other dialog
  * whose body holds a field starts on that field.
+ *
+ * It is drawn at the end of the document: a screen with a layer of its own (a transition, a filter)
+ * would otherwise keep the dialog under whatever stands over that screen, a bottom bar for one.
  */
 export function Modal({ open, title, body, primaryAction, secondaryAction, onClose, alert = false }: ModalProps) {
   // The exit lasts one fast motion; reduced motion unmounts at once. Focus and keys stay wired to
@@ -63,9 +67,9 @@ export function Modal({ open, title, body, primaryAction, secondaryAction, onClo
     };
   }, [open, alert]);
 
-  if (!mounted) return null;
+  if (!mounted || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <div
       className={[styles.scrim, closing ? styles.closing : ''].filter(Boolean).join(' ')}
       // Leaving: still painted for the exit, but no longer reachable by Tab, clicks or readers.
@@ -75,7 +79,7 @@ export function Modal({ open, title, body, primaryAction, secondaryAction, onClo
       <div
         ref={dialogRef}
         role={alert ? 'alertdialog' : 'dialog'}
-        aria-modal="true"
+        aria-modal={closing ? undefined : true}
         aria-labelledby={`${id}-title`}
         aria-describedby={body ? `${id}-body` : undefined}
         className={[styles.dialog, closing ? styles.closing : ''].filter(Boolean).join(' ')}
@@ -105,6 +109,7 @@ export function Modal({ open, title, body, primaryAction, secondaryAction, onClo
           </Button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

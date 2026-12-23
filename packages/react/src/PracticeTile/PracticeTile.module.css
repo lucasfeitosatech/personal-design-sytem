@@ -1,12 +1,13 @@
 .tile {
-  display: flex; align-items: center; gap: var(--ds-space-2);
+  display: flex; align-items: center; gap: 10px; min-width: 0;
   min-height: 64px; /* Mirrors PRACTICE_TILE_MIN_HEIGHT in design-core. Change both together. */
   padding: var(--ds-space-2) var(--ds-space-3);
-  border: 1px solid; border-radius: var(--ds-radius-md);
+  border: 1px solid transparent; border-radius: var(--ds-radius-md);
   background: transparent; cursor: pointer;
+  transition: background-color var(--ds-motion-fast), border-color var(--ds-motion-fast);
   font: inherit; color: inherit; text-align: left;
 }
-.tile:hover:not(:disabled) { opacity: 0.85; }
+@media (hover: hover) { .tile:hover:not(:disabled) { border-color: var(--ds-color-accent); } }
 .tile:disabled { cursor: not-allowed; opacity: 0.55; }
 .tile:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
 
@@ -33,16 +34,17 @@
 .labels { flex: 1 1 0%; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 
 /* Mirrors TILE_STATE_TOKEN in design-core. Change both together. */
-.state-idle { background: var(--ds-color-surface); border-color: var(--ds-color-border); }
-.state-idle .mark { border-color: var(--ds-color-text-tertiary); }
-.state-done { background: var(--ds-color-accent-soft); border-color: var(--ds-color-accent-border); }
+.state-idle { background: var(--ds-color-surface-muted); border-color: var(--ds-color-border-soft); }
+.state-idle .mark { border-color: var(--ds-color-pending); }
+.state-done { background: var(--ds-color-accent-soft); }
 .state-done .mark { border-color: var(--ds-color-accent); }
 .state-done .fill { background: var(--ds-color-accent); color: var(--ds-color-on-accent); }
-.state-partial { background: var(--ds-color-surface); border-color: var(--ds-color-border); }
+.state-partial { background: var(--ds-color-surface-muted); border-color: var(--ds-color-border-soft); }
 .state-partial .mark { border-color: var(--ds-color-accent); }
 .state-partial .half { background: var(--ds-color-accent); }
 .state-muted { background: var(--ds-color-surface-raised); border-color: var(--ds-color-border); border-style: dashed; }
 .state-muted .mark { border-color: var(--ds-color-skipped); }
 .state-muted .fill { background: var(--ds-color-skipped); color: var(--ds-color-on-accent); }
 
-.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--ds-space-2); }
+/* As many columns as fit at the width a practice's name needs: two on a phone, three in a card. */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 144px), 1fr)); gap: var(--ds-space-2); }

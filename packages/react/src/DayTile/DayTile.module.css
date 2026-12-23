@@ -1,0 +1,17 @@
+.tile {
+  flex: none;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 46px; height: 46px; /* Mirrors DAY_TILE_SIZE in design-core. Change both together. */
+  border-radius: 13px;
+  font-family: var(--ds-font-ui);
+}
+.day { font-size: 18px; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.caption { font-size: 11px; font-weight: 500; line-height: 1.2; }
+
+/* Mirrors DAY_TILE_TONE_TOKEN in design-core. Change both together. */
+.tone-neutral { background: var(--ds-color-surface-raised); color: var(--ds-color-text); }
+.tone-neutral .caption { color: var(--ds-color-text-tertiary); }
+.tone-accent { background: var(--ds-color-accent-soft); color: var(--ds-color-accent); }
+.tone-warning { background: var(--ds-color-due-soon-soft); color: var(--ds-color-due-soon); }
+.tone-danger { background: var(--ds-color-overdue-soft); color: var(--ds-color-overdue); }
+.tone-muted { background: var(--ds-color-surface-muted); color: var(--ds-color-text-tertiary); }

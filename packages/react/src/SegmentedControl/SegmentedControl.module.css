@@ -1,0 +1,33 @@
+.group { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 6px; max-width: 100%; }
+.stretch { display: flex; align-items: stretch; container-type: inline-size; }
+.track {
+  position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  min-height: 44px; /* Mirrors SEGMENTED_HEIGHT in design-core. Change both together. */
+  padding: 4px; border-radius: var(--ds-radius-md); background: var(--ds-color-surface-raised);
+}
+.thumb {
+  position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--ds-count));
+  border-radius: 10px; background: var(--ds-color-surface); box-shadow: 0 1px 3px rgba(12, 32, 23, 0.16);
+  transform: translateX(calc(var(--ds-index) * 100%));
+  transition: transform var(--ds-motion-slow) var(--ds-ease-spring);
+}
+.option { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; padding: 0 12px; border-radius: 10px; cursor: pointer; }
+.input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.label {
+  text-align: center; text-wrap: balance; line-height: 1.2;
+  font-family: var(--ds-font-ui); font-size: var(--ds-text-md); font-weight: 500; color: var(--ds-color-text-secondary);
+  transition: color var(--ds-motion-fast);
+}
+@media (hover: hover) { .option:hover .label { color: var(--ds-color-text); } }
+.input:checked + .label { color: var(--ds-color-text); font-weight: 600; }
+.option:has(:focus-visible) { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+.option:has(:disabled) { cursor: not-allowed; opacity: 0.55; }
+.disabled { opacity: 0.55; }
+.disabled .option:has(:disabled) { opacity: 1; }
+:global([data-theme='dark']) .thumb { background: color-mix(in srgb, var(--ds-color-text) 14%, var(--ds-color-surface-raised)); box-shadow: none; }
+/* Long words take a second line, and a smaller one on a narrow screen; they are never cut. */
+@container (max-width: 360px) {
+  .option { padding: 0 8px; }
+  .label { font-size: var(--ds-text-sm); }
+}
+@media (prefers-reduced-motion: reduce) { .thumb, .label { transition: none; } }

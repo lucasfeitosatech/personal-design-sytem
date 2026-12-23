@@ -15,7 +15,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 ) {
   const classes = [styles.button, styles[variant], styles[size], block ? styles.block : '', className ?? ''].filter(Boolean).join(' ');
   return (
-    <button ref={ref} type={type} className={classes} disabled={disabled || loading} aria-busy={loading || undefined} {...rest}>
+    <button ref={ref} type={type} className={classes} data-variant={variant} disabled={disabled || loading} aria-busy={loading || undefined} {...rest}>
       {loading ? <span className={styles.spinner} aria-hidden="true" /> : null}
       {icon && !loading ? (
         <span className={styles.icon} aria-hidden="true">

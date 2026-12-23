@@ -9,7 +9,7 @@ export type SwitchProps = SwitchContract;
  * Commits immediately. A real checkbox underneath with `role="switch"`, so it is reachable by
  * keyboard, announces its state, and participates in a form without any JavaScript of ours.
  */
-export function Switch({ checked, onCheckedChange, label, description, disabled }: SwitchProps) {
+export function Switch({ checked, onCheckedChange, label, hideLabel = false, description, disabled }: SwitchProps) {
   const id = useId();
   const descriptionId = description ? `${id}-description` : undefined;
   return (
@@ -28,7 +28,7 @@ export function Switch({ checked, onCheckedChange, label, description, disabled 
         <span className={styles.track} aria-hidden="true">
           <span className={styles.thumb} />
         </span>
-        <span className={styles.labels}>
+        <span className={hideLabel ? 'ds-visually-hidden' : styles.labels}>
           <Text size="base">{label}</Text>
           {description ? (
             <Text as="span" id={descriptionId} size="xs" tone="tertiary">
