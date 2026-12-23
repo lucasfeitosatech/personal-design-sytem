@@ -1,12 +1,12 @@
 import { PRACTICE_TILE_MIN_HEIGHT, TILE_STATE_TOKEN, type PracticeTileContract, type TileGridContract } from '@lucasfeitosatech/design-core';
 import type { Palette } from '@lucasfeitosatech/design-tokens';
 import type { ReactNode } from 'react';
-import { Animated, Pressable, View } from 'react-native';
+import { Animated, Pressable, useWindowDimensions, View } from 'react-native';
 import { usePressScale } from '../internal/usePressScale';
 import { CheckMark, PopMark, useTurnedOn } from '../internal/CheckMark';
 import { Text } from '../Text';
 import { useTheme } from '../theme/ThemeProvider';
-import { MARK, styles } from './styles';
+import { MARK, SIDE_BY_SIDE, styles } from './styles';
 
 export type PracticeTileProps = PracticeTileContract;
 export type TileGridProps = TileGridContract & { children?: ReactNode };
@@ -23,6 +23,9 @@ export function PracticeTile({ label, meta, state = 'idle', onPress, disabled = 
   // A grid that loads already marked paints its checks settled; only a new `done` pops and draws.
   const turnCount = useTurnedOn(state === 'done');
   const press = usePressScale();
+  // On a narrow phone, or with larger type, a long name would break in the middle of the word.
+  const { width, fontScale } = useWindowDimensions();
+  const stacked = width < SIDE_BY_SIDE * Math.min(Math.max(fontScale, 1), 1.2);
 
   return (
     <Animated.View style={[styles.cell, press.style]}>
@@ -36,6 +39,7 @@ export function PracticeTile({ label, meta, state = 'idle', onPress, disabled = 
       onPress={onPress}
       style={({ pressed }) => [
         styles.tile,
+        stacked ? styles.stacked : null,
         {
           minHeight: PRACTICE_TILE_MIN_HEIGHT,
           backgroundColor: palette[token.background as keyof Palette],
@@ -55,7 +59,7 @@ export function PracticeTile({ label, meta, state = 'idle', onPress, disabled = 
           </View>
         ) : null}
       </PopMark>
-      <View style={styles.labels}>
+      <View style={stacked ? null : styles.labels}>
         <Text size="md" weight="semibold" lines={2} maxFontSizeMultiplier={1.2}>
           {label}
         </Text>
