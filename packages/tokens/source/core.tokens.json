@@ -10,15 +10,15 @@
       "$type": "dimension"
     },
     "md": {
-      "$value": "14px",
-      "$type": "dimension"
-    },
-    "base": {
       "$value": "15px",
       "$type": "dimension"
     },
+    "base": {
+      "$value": "16px",
+      "$type": "dimension"
+    },
     "lg": {
-      "$value": "17px",
+      "$value": "18px",
       "$type": "dimension"
     },
     "xl": {
@@ -27,6 +27,10 @@
     },
     "2xl": {
       "$value": "28px",
+      "$type": "dimension"
+    },
+    "3xl": {
+      "$value": "40px",
       "$type": "dimension"
     }
   },
@@ -66,15 +70,15 @@
   },
   "radius": {
     "sm": {
-      "$value": "6px",
-      "$type": "dimension"
-    },
-    "md": {
       "$value": "10px",
       "$type": "dimension"
     },
+    "md": {
+      "$value": "14px",
+      "$type": "dimension"
+    },
     "lg": {
-      "$value": "13px",
+      "$value": "20px",
       "$type": "dimension"
     },
     "pill": {
@@ -119,12 +123,13 @@
   },
   "font": {
     "ui": {
-      "$value": "'Libre Franklin', system-ui, -apple-system, 'Segoe UI', sans-serif",
+      "$value": "'Figtree Variable', 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif",
       "$type": "fontFamily"
     },
     "mono": {
-      "$value": "'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace",
-      "$type": "fontFamily"
+      "$value": "'Figtree Variable', 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif",
+      "$type": "fontFamily",
+      "$description": "The figure face. Same family as the interface since 0.15: figures align through `tabular-nums`, not through a monospaced design."
     }
   },
   "tap": {

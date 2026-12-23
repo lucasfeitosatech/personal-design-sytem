@@ -26,7 +26,11 @@
       "$type": "dimension"
     },
     "2xl": {
-      "$value": "32px",
+      "$value": "30px",
+      "$type": "dimension"
+    },
+    "3xl": {
+      "$value": "40px",
       "$type": "dimension"
     }
   }

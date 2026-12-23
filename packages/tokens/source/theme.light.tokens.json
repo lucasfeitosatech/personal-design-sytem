@@ -1,68 +1,73 @@
 {
   "color": {
-    "$description": "Semantic colours of the light theme. Core serves any product; finance is the bills vocabulary.",
+    "$description": "Semantic colours of the light theme. Core serves any product; finance is the bills vocabulary. `hero` is the one dark panel that carries a screen's main figure; `sky` is the light of the day behind a greeting.",
     "bg": {
-      "$value": "#faf9f7",
+      "$value": "#f1f4f1",
       "$type": "color"
     },
     "bg-page": {
-      "$value": "#f3f1ed",
+      "$value": "#f1f4f1",
       "$type": "color"
     },
     "surface": {
-      "$value": "#f9f7f3",
+      "$value": "#ffffff",
       "$type": "color"
     },
     "surface-raised": {
-      "$value": "#f0ede8",
+      "$value": "#eaefeb",
       "$type": "color"
     },
     "surface-muted": {
-      "$value": "#f6f4f0",
+      "$value": "#f7f9f7",
       "$type": "color"
     },
     "border": {
-      "$value": "#e6e2dc",
+      "$value": "#dbe3dd",
       "$type": "color"
     },
     "border-soft": {
-      "$value": "#f0ede8",
+      "$value": "#e8edea",
       "$type": "color"
     },
+    "border-strong": {
+      "$type": "color",
+      "$value": "#87938c",
+      "$description": "The outline of a field: the one border that has to be seen, 3:1 against the surface."
+    },
     "text": {
-      "$value": "#1e1c19",
+      "$value": "#131c17",
       "$type": "color"
     },
     "text-secondary": {
-      "$value": "#55504a",
+      "$value": "#46534c",
       "$type": "color"
     },
     "text-tertiary": {
-      "$value": "#6f685f",
+      "$value": "#5c6a62",
       "$type": "color"
     },
     "text-disabled": {
-      "$value": "#a8a199",
+      "$value": "#98a49d",
       "$type": "color"
     },
     "accent": {
-      "$value": "#2f6b4f",
+      "$value": "#1a7650",
       "$type": "color"
     },
     "accent-hover": {
-      "$value": "#21503b",
+      "$value": "#125c3d",
       "$type": "color"
     },
     "accent-soft": {
-      "$value": "#eaf2ed",
+      "$value": "#e2f2e9",
       "$type": "color"
     },
     "accent-border": {
-      "$value": "#d6e6dc",
+      "$value": "#bfdfcd",
       "$type": "color"
     },
     "accent-tint": {
-      "$value": "#f4f8f5",
+      "$value": "#f2f9f5",
       "$type": "color"
     },
     "on-accent": {
@@ -70,48 +75,132 @@
       "$type": "color"
     },
     "scrim": {
-      "$value": "rgb(20 19 17 / 0.45)",
+      "$value": "rgb(12 22 17 / 0.48)",
       "$type": "color"
     },
     "focus": {
-      "$value": "#2f6b4f",
+      "$value": "#1a7650",
+      "$type": "color"
+    },
+    "hero": {
+      "$value": "#10382a",
+      "$type": "color"
+    },
+    "hero-raised": {
+      "$value": "#1c4a39",
+      "$type": "color"
+    },
+    "on-hero": {
+      "$value": "#ffffff",
+      "$type": "color"
+    },
+    "on-hero-muted": {
+      "$value": "#a9cdbc",
+      "$type": "color"
+    },
+    "hero-accent": {
+      "$value": "#7fe0b0",
+      "$type": "color"
+    },
+    "sky-morning-top": {
+      "$value": "#ffcf9a",
+      "$type": "color"
+    },
+    "sky-morning-bottom": {
+      "$value": "#ffeccb",
+      "$type": "color"
+    },
+    "sky-morning-ink": {
+      "$value": "#3b2409",
+      "$type": "color"
+    },
+    "sky-afternoon-top": {
+      "$value": "#a9d8f3",
+      "$type": "color"
+    },
+    "sky-afternoon-bottom": {
+      "$value": "#dcf0f8",
+      "$type": "color"
+    },
+    "sky-afternoon-ink": {
+      "$value": "#0c2f42",
+      "$type": "color"
+    },
+    "sky-night-top": {
+      "$value": "#1b2550",
+      "$type": "color"
+    },
+    "sky-night-bottom": {
+      "$value": "#443566",
+      "$type": "color"
+    },
+    "sky-night-ink": {
+      "$value": "#f3f1ff",
+      "$type": "color"
+    },
+    "sky-morning-far": {
+      "$value": "#c9d3a4",
+      "$type": "color"
+    },
+    "sky-morning-near": {
+      "$value": "#7fae84",
+      "$type": "color"
+    },
+    "sky-afternoon-far": {
+      "$value": "#93cbb0",
+      "$type": "color"
+    },
+    "sky-afternoon-near": {
+      "$value": "#4c9a77",
+      "$type": "color"
+    },
+    "sky-night-far": {
+      "$value": "#2b4468",
+      "$type": "color"
+    },
+    "sky-night-near": {
+      "$value": "#173a45",
+      "$type": "color"
+    },
+    "hero-alert": {
+      "$value": "#ff9d85",
       "$type": "color"
     },
     "finance": {
       "paid": {
-        "$value": "#2f6b4f",
+        "$value": "#1a7650",
         "$type": "color"
       },
       "paid-soft": {
-        "$value": "#eaf2ed",
+        "$value": "#e2f2e9",
         "$type": "color"
       },
       "pending": {
-        "$value": "#8f877c",
+        "$value": "#7e8c84",
         "$type": "color"
       },
       "due-soon": {
-        "$value": "#8a6520",
+        "$value": "#80530a",
         "$type": "color"
       },
       "due-soon-mark": {
-        "$value": "#b07e22",
+        "$value": "#bf8216",
         "$type": "color"
       },
       "due-soon-soft": {
-        "$value": "#fdf6e9",
+        "$value": "#fff3da",
         "$type": "color"
       },
       "overdue": {
-        "$value": "#b4462a",
+        "$value": "#b73a22",
         "$type": "color"
       },
       "overdue-soft": {
-        "$value": "#fbede8",
+        "$value": "#fdece7",
         "$type": "color"
       },
       "overdue-border": {
-        "$value": "#ebc9bc",
+        "$value": "#f2c8bd",
         "$type": "color"
       },
       "on-overdue": {
@@ -119,18 +208,22 @@
         "$type": "color"
       },
       "skipped": {
-        "$value": "#6f685f",
+        "$value": "#5c6a62",
         "$type": "color"
       },
       "skipped-soft": {
-        "$value": "#f0ede8",
+        "$value": "#eaefeb",
         "$type": "color"
       }
     }
   },
   "shadow": {
     "overlay": {
-      "$value": "0 12px 32px rgba(30, 28, 25, 0.16)",
+      "$value": "0 20px 48px rgba(12, 32, 23, 0.18)",
+      "$type": "shadow"
+    },
+    "card": {
+      "$value": "0 1px 2px rgba(12, 32, 23, 0.05)",
       "$type": "shadow"
     }
   }

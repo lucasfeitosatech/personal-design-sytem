@@ -139,7 +139,7 @@ export const darkPalette: Palette = ${JSON.stringify(palette(dark), null, 2)};
  * CSS shadow recipes. Native must not use these raw: iOS takes shadowColor/Offset/Opacity/Radius
  * and Android takes elevation. Share the name, not the recipe.
  */
-export const webShadows = ${JSON.stringify({ overlay: { light: light.shadow.overlay, dark: dark.shadow.overlay } }, null, 2)} as const;
+export const webShadows = ${JSON.stringify({ overlay: { light: light.shadow.overlay, dark: dark.shadow.overlay }, card: { light: light.shadow.card, dark: dark.shadow.card } }, null, 2)} as const;
 
 /** Closed type scale (D-09). Numbers: points on native, pixels on the web. */
 export const text = ${JSON.stringify(core.text, null, 2)} as const;

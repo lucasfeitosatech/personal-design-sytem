@@ -7,71 +7,115 @@
 export type Palette = Record<keyof typeof lightPalette, string>;
 
 export const lightPalette = {
-  "bg": "#faf9f7",
-  "bgPage": "#f3f1ed",
-  "surface": "#f9f7f3",
-  "surfaceRaised": "#f0ede8",
-  "surfaceMuted": "#f6f4f0",
-  "border": "#e6e2dc",
-  "borderSoft": "#f0ede8",
-  "text": "#1e1c19",
-  "textSecondary": "#55504a",
-  "textTertiary": "#6f685f",
-  "textDisabled": "#a8a199",
-  "accent": "#2f6b4f",
-  "accentHover": "#21503b",
-  "accentSoft": "#eaf2ed",
-  "accentBorder": "#d6e6dc",
-  "accentTint": "#f4f8f5",
+  "bg": "#f1f4f1",
+  "bgPage": "#f1f4f1",
+  "surface": "#ffffff",
+  "surfaceRaised": "#eaefeb",
+  "surfaceMuted": "#f7f9f7",
+  "border": "#dbe3dd",
+  "borderSoft": "#e8edea",
+  "borderStrong": "#87938c",
+  "text": "#131c17",
+  "textSecondary": "#46534c",
+  "textTertiary": "#5c6a62",
+  "textDisabled": "#98a49d",
+  "accent": "#1a7650",
+  "accentHover": "#125c3d",
+  "accentSoft": "#e2f2e9",
+  "accentBorder": "#bfdfcd",
+  "accentTint": "#f2f9f5",
   "onAccent": "#ffffff",
-  "scrim": "rgba(20, 19, 17, 0.45)",
-  "focus": "#2f6b4f",
-  "paid": "#2f6b4f",
-  "paidSoft": "#eaf2ed",
-  "pending": "#8f877c",
-  "dueSoon": "#8a6520",
-  "dueSoonMark": "#b07e22",
-  "dueSoonSoft": "#fdf6e9",
-  "overdue": "#b4462a",
-  "overdueSoft": "#fbede8",
-  "overdueBorder": "#ebc9bc",
+  "scrim": "rgba(12, 22, 17, 0.48)",
+  "focus": "#1a7650",
+  "hero": "#10382a",
+  "heroRaised": "#1c4a39",
+  "onHero": "#ffffff",
+  "onHeroMuted": "#a9cdbc",
+  "heroAccent": "#7fe0b0",
+  "skyMorningTop": "#ffcf9a",
+  "skyMorningBottom": "#ffeccb",
+  "skyMorningInk": "#3b2409",
+  "skyAfternoonTop": "#a9d8f3",
+  "skyAfternoonBottom": "#dcf0f8",
+  "skyAfternoonInk": "#0c2f42",
+  "skyNightTop": "#1b2550",
+  "skyNightBottom": "#443566",
+  "skyNightInk": "#f3f1ff",
+  "skyMorningFar": "#c9d3a4",
+  "skyMorningNear": "#7fae84",
+  "skyAfternoonFar": "#93cbb0",
+  "skyAfternoonNear": "#4c9a77",
+  "skyNightFar": "#2b4468",
+  "skyNightNear": "#173a45",
+  "heroAlert": "#ff9d85",
+  "paid": "#1a7650",
+  "paidSoft": "#e2f2e9",
+  "pending": "#7e8c84",
+  "dueSoon": "#80530a",
+  "dueSoonMark": "#bf8216",
+  "dueSoonSoft": "#fff3da",
+  "overdue": "#b73a22",
+  "overdueSoft": "#fdece7",
+  "overdueBorder": "#f2c8bd",
   "onOverdue": "#ffffff",
-  "skipped": "#6f685f",
-  "skippedSoft": "#f0ede8"
+  "skipped": "#5c6a62",
+  "skippedSoft": "#eaefeb"
 } as const;
 
 export const darkPalette: Palette = {
-  "bg": "#141311",
-  "bgPage": "#0f0e0d",
-  "surface": "#1c1a17",
-  "surfaceRaised": "#262320",
-  "surfaceMuted": "#191714",
-  "border": "#332f2a",
-  "borderSoft": "#262320",
-  "text": "#ece8e1",
-  "textSecondary": "#b5aea4",
-  "textTertiary": "#948e84",
-  "textDisabled": "#6b655c",
-  "accent": "#6fb08f",
-  "accentHover": "#86c2a3",
-  "accentSoft": "#1e2b24",
-  "accentBorder": "#2e4a3b",
-  "accentTint": "#1a231e",
-  "onAccent": "#141311",
-  "scrim": "rgba(0, 0, 0, 0.6)",
-  "focus": "#6fb08f",
-  "paid": "#6fb08f",
-  "paidSoft": "#1e2b24",
-  "pending": "#8f887e",
-  "dueSoon": "#d9a24a",
-  "dueSoonMark": "#d9a24a",
-  "dueSoonSoft": "#2a2416",
-  "overdue": "#e07b5c",
-  "overdueSoft": "#2e1e19",
-  "overdueBorder": "#4a2c23",
-  "onOverdue": "#141311",
-  "skipped": "#938d82",
-  "skippedSoft": "#262320"
+  "bg": "#0c110e",
+  "bgPage": "#0c110e",
+  "surface": "#151c18",
+  "surfaceRaised": "#202924",
+  "surfaceMuted": "#111713",
+  "border": "#2a342e",
+  "borderSoft": "#202924",
+  "borderStrong": "#6a7870",
+  "text": "#e9f0eb",
+  "textSecondary": "#aebbb3",
+  "textTertiary": "#87958d",
+  "textDisabled": "#56625b",
+  "accent": "#62cb9a",
+  "accentHover": "#84dab2",
+  "accentSoft": "#163124",
+  "accentBorder": "#285440",
+  "accentTint": "#111f18",
+  "onAccent": "#08130d",
+  "scrim": "rgba(0, 0, 0, 0.62)",
+  "focus": "#62cb9a",
+  "hero": "#163d2e",
+  "heroRaised": "#24523f",
+  "onHero": "#f2f8f4",
+  "onHeroMuted": "#a5cbb9",
+  "heroAccent": "#7fe0b0",
+  "skyMorningTop": "#6b4526",
+  "skyMorningBottom": "#3a291b",
+  "skyMorningInk": "#ffe9cf",
+  "skyAfternoonTop": "#1f4a63",
+  "skyAfternoonBottom": "#17303d",
+  "skyAfternoonInk": "#e0f2fb",
+  "skyNightTop": "#1a2247",
+  "skyNightBottom": "#352b52",
+  "skyNightInk": "#f3f1ff",
+  "skyMorningFar": "#4d4c33",
+  "skyMorningNear": "#2f4433",
+  "skyAfternoonFar": "#24524f",
+  "skyAfternoonNear": "#1a3f38",
+  "skyNightFar": "#22365a",
+  "skyNightNear": "#132e38",
+  "heroAlert": "#ff9d85",
+  "paid": "#62cb9a",
+  "paidSoft": "#163124",
+  "pending": "#76847c",
+  "dueSoon": "#e7b55c",
+  "dueSoonMark": "#e7b55c",
+  "dueSoonSoft": "#2c2412",
+  "overdue": "#f0907a",
+  "overdueSoft": "#361c16",
+  "overdueBorder": "#5a3024",
+  "onOverdue": "#1c0a05",
+  "skipped": "#87958d",
+  "skippedSoft": "#202924"
 };
 
 /**
@@ -80,8 +124,12 @@ export const darkPalette: Palette = {
  */
 export const webShadows = {
   "overlay": {
-    "light": "0 12px 32px rgba(30, 28, 25, 0.16)",
-    "dark": "0 12px 32px rgba(0, 0, 0, 0.5)"
+    "light": "0 20px 48px rgba(12, 32, 23, 0.18)",
+    "dark": "0 20px 48px rgba(0, 0, 0, 0.55)"
+  },
+  "card": {
+    "light": "0 1px 2px rgba(12, 32, 23, 0.05)",
+    "dark": "0 0 0 rgba(0, 0, 0, 0)"
   }
 } as const;
 
@@ -89,11 +137,12 @@ export const webShadows = {
 export const text = {
   "xs": 12,
   "sm": 13,
-  "md": 14,
-  "base": 15,
-  "lg": 17,
+  "md": 15,
+  "base": 16,
+  "lg": 18,
   "xl": 22,
-  "2xl": 28
+  "2xl": 28,
+  "3xl": 40
 } as const;
 
 /**
@@ -108,7 +157,8 @@ export const nativeText = {
   "base": 17,
   "lg": 19,
   "xl": 24,
-  "2xl": 32
+  "2xl": 30,
+  "3xl": 40
 } as const;
 
 export const space = {
@@ -123,9 +173,9 @@ export const space = {
 } as const;
 
 export const radius = {
-  "sm": 6,
-  "md": 10,
-  "lg": 13,
+  "sm": 10,
+  "md": 14,
+  "lg": 20,
   "pill": 999
 } as const;
 
@@ -148,9 +198,9 @@ export const tap = 44;
 
 /** Web chrome measurements. A native app sizes its own. */
 export const layout = {
-  "sidebarWidth": 232,
-  "contentMax": 920,
-  "bottomNavHeight": 60
+  "sidebarWidth": 248,
+  "contentMax": 1120,
+  "bottomNavHeight": 64
 } as const;
 
 /**
@@ -158,8 +208,8 @@ export const layout = {
  * family bundled in the app, which is what `nativeFonts` carries.
  */
 export const fontStacks = {
-  "ui": "'Libre Franklin', system-ui, -apple-system, 'Segoe UI', sans-serif",
-  "mono": "'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace"
+  "ui": "'Figtree Variable', 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif",
+  "mono": "'Figtree Variable', 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif"
 } as const;
 
 /**
@@ -169,17 +219,23 @@ export const fontStacks = {
  */
 export const nativeFonts = {
   "ios": {
-    "uiRegular": "LibreFranklin-Regular",
-    "uiMedium": "LibreFranklin-Medium",
-    "uiSemibold": "LibreFranklin-SemiBold",
-    "monoRegular": "IBMPlexMono-Regular",
-    "monoMedium": "IBMPlexMono-Medium"
+    "uiRegular": "Figtree-Regular",
+    "uiMedium": "Figtree-Medium",
+    "uiSemibold": "Figtree-SemiBold",
+    "uiBold": "Figtree-Bold",
+    "monoRegular": "Figtree-Regular",
+    "monoMedium": "Figtree-Medium",
+    "monoSemibold": "Figtree-SemiBold",
+    "monoBold": "Figtree-Bold"
   },
   "android": {
-    "uiRegular": "LibreFranklin-Regular",
-    "uiMedium": "LibreFranklin-Medium",
-    "uiSemibold": "LibreFranklin-SemiBold",
-    "monoRegular": "IBMPlexMono-Regular",
-    "monoMedium": "IBMPlexMono-Medium"
+    "uiRegular": "Figtree-Regular",
+    "uiMedium": "Figtree-Medium",
+    "uiSemibold": "Figtree-SemiBold",
+    "uiBold": "Figtree-Bold",
+    "monoRegular": "Figtree-Regular",
+    "monoMedium": "Figtree-Medium",
+    "monoSemibold": "Figtree-SemiBold",
+    "monoBold": "Figtree-Bold"
   }
 } as const;
