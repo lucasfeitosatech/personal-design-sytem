@@ -12,13 +12,15 @@ export type ListRowProps = ListRowContract & {
    * composition cannot read — a `trailing` with a `Chip` is the common case.
    */
   accessibilityLabel?: string;
+  /** The row opens something under itself instead of leading away: the chevron points down, and up once it is open. */
+  expanded?: boolean;
 };
 
 /**
  * A row that leads somewhere: injected icon, label, mono meta, chevron. The whole row is the target,
  * which is why the minimum height is above the 44 pt rule and not equal to it.
  */
-export function ListRow({ label, icon, meta, detail, trailing, onPress, disabled = false, accessibilityLabel }: ListRowProps) {
+export function ListRow({ label, icon, meta, detail, trailing, onPress, disabled = false, accessibilityLabel, expanded }: ListRowProps) {
   const { palette } = useTheme();
   // The row announces what it shows: label, detail and a textual meta — string or number, never a
   // node stringified. Anything else the row renders but cannot read stays out of the name; that
@@ -31,7 +33,7 @@ export function ListRow({ label, icon, meta, detail, trailing, onPress, disabled
   return (
     <Pressable
       accessibilityRole={onPress ? 'button' : undefined}
-      accessibilityState={{ disabled }}
+      accessibilityState={{ disabled, expanded }}
       accessibilityLabel={announce}
       disabled={disabled || !onPress}
       onPress={onPress}
@@ -53,7 +55,13 @@ export function ListRow({ label, icon, meta, detail, trailing, onPress, disabled
           {meta}
         </Text>
       ) : null}
-      {trailing === 'chevron' || (trailing === undefined && onPress) ? <Glyph name="chevronRight" size={18} color={palette.textTertiary} /> : trailing === 'none' ? null : trailing}
+      {trailing === 'chevron' || (trailing === undefined && onPress) ? (
+        <View style={expanded === undefined ? null : expanded ? styles.up : styles.down}>
+          <Glyph name="chevronRight" size={18} color={palette.textTertiary} />
+        </View>
+      ) : trailing === 'none' ? null : (
+        trailing
+      )}
     </Pressable>
   );
 }
