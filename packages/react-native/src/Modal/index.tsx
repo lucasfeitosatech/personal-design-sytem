@@ -8,6 +8,14 @@ import { Text } from '../Text';
 export type ModalProps = ModalContract & {
   /** Bottom inset, passed through to the sheet. */
   safeBottom?: number;
+  /** Top inset, passed through to the sheet. */
+  safeTop?: number;
+  /** Draws a close button on the title line. */
+  closeLabel?: string;
+  /** Fires once per opening after the exit ends and the native modal has dismissed. */
+  onClosed?: () => void;
+  /** Blocks dismissal gestures while true. Defaults to `primaryAction.loading`. */
+  busy?: boolean;
 };
 
 /**
@@ -17,39 +25,73 @@ export type ModalProps = ModalContract & {
  * the bottom of the screen and not a row of small buttons at the top right. Tapping the scrim is
  * the same as the secondary action, which is the phone's equivalent of Escape.
  */
-export function Modal({ open, title, body, primaryAction, secondaryAction, onClose, alert = false, safeBottom }: ModalProps) {
+export function Modal({
+  open,
+  title,
+  body,
+  primaryAction,
+  secondaryAction,
+  onClose,
+  alert = false,
+  safeBottom,
+  safeTop,
+  closeLabel,
+  onClosed,
+  busy,
+}: ModalProps) {
+  const isBusy = busy ?? Boolean(primaryAction.loading);
+  const secondaryDisabled = secondaryAction?.disabled ?? isBusy;
+
   return (
     <Sheet
       open={open}
       onRequestClose={onClose}
+      onClosed={onClosed}
+      title={title}
+      closeLabel={closeLabel}
+      busy={isBusy}
       safeBottom={safeBottom}
+      safeTop={safeTop}
       accessibilityLabel={title}
       alert={alert}
       footer={
         <View style={styles.actions}>
-          <Button variant={primaryAction.variant ?? (alert ? 'danger' : 'primary')} loading={primaryAction.loading} disabled={primaryAction.disabled} onPress={primaryAction.disabled ? undefined : primaryAction.onPress} block>
+          <Button
+            variant={primaryAction.variant ?? (alert ? 'danger' : 'primary')}
+            loading={primaryAction.loading}
+            disabled={primaryAction.disabled}
+            onPress={primaryAction.disabled ? undefined : primaryAction.onPress}
+            block
+          >
             {primaryAction.label}
           </Button>
           {secondaryAction ? (
-            <Button variant="ghost" loading={secondaryAction.loading} disabled={secondaryAction.disabled} onPress={secondaryAction.disabled ? undefined : secondaryAction.onPress ?? onClose} block>
+            <Button
+              variant="ghost"
+              loading={secondaryAction.loading}
+              disabled={secondaryDisabled}
+              onPress={secondaryDisabled ? undefined : secondaryAction.onPress ?? onClose}
+              block
+            >
               {secondaryAction.label}
             </Button>
           ) : null}
         </View>
       }
     >
-      <View style={styles.content}>
-        <Text size="xl" weight="bold" accessibilityRole="header">
-          {title}
-        </Text>
-        {body ? typeof body === 'string' ? <Text size="base" tone="secondary">{body}</Text> : body : null}
-      </View>
+      {body ? (
+        typeof body === 'string' ? (
+          <Text size="base" tone="secondary">
+            {body}
+          </Text>
+        ) : (
+          body
+        )
+      ) : null}
     </Sheet>
   );
 }
 
 const styles = StyleSheet.create({
-  // The app's sheet rhythm (planner, 04/11/2026): actions stacked, a step away from what they decide.
-  content: { gap: space[3] },
   actions: { gap: space[2] },
 });

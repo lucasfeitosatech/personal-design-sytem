@@ -1,47 +1,151 @@
-import { useEffect, useRef } from 'react';
-import { Animated, PanResponder } from 'react-native';
-import { springTo } from '../internal/spring';
+import { useRef } from 'react';
+import { PanResponder, type GestureResponderHandlers } from 'react-native';
+import { VELOCITY_WINDOW_MS, dragOffset, releaseVelocity, shouldClaimDrag, shouldCloseOnRelease, type DragSample, type DragZone } from './drag';
 
-/** How far down, or how fast, lets go of the panel. Short of both it springs back. */
-const CLOSE_AT = 110;
-const CLOSE_SPEED = 0.7;
-/** Time enough for the owner to take the panel away; still there after it, the owner said no. */
-const ANSWER_MS = 80;
+export type DraggableValue = {
+  setValue: (value: number) => void;
+};
+
+export type UseSheetDragOptions = {
+  translateY: DraggableValue;
+  /**
+   * Where the panel is when it is still, or `null` while an animation moves it. The native driver is
+   * never asked: on Android that question only leaves with the next animation, and with nothing else
+   * moving the answer does not come. A moving panel is taken when it arrives, a blink later.
+   */
+  restingAtRef: { current: number | null };
+  panelHeightRef: { current: number };
+  scrollOffsetYRef: { current: number };
+  busy: boolean;
+  interactive: boolean;
+  onContentDragChange: (dragging: boolean) => void;
+  onRequestClose: (vy: number) => void;
+  onSpringBack: (vy: number) => void;
+};
 
 /**
- * Pulls a panel down with a finger, with the core's `PanResponder` — no gesture library. The
- * handlers go on the strip that holds the handle, so a drag inside the content still scrolls it.
- * Past the threshold the owner is asked to close, and the platform's own slide finishes the move
- * from where the finger left it. An owner that keeps the panel (a save in flight) gets it back up.
+ * Wires `PanResponder` for both drag surfaces of a sheet without a gesture library:
+ * - the header responds to downward drags and resisted upward pulls without stealing taps from the
+ *   close button;
+ * - the content body claims downward drags only when its scroll sits at the top, leaving normal
+ *   vertical scrolling, taps and horizontal gestures untouched.
  */
-export function useSheetDrag(open: boolean, onClose: () => void) {
-  const offset = useRef(new Animated.Value(0)).current;
-  const latest = useRef({ open, onClose });
-  latest.current = { open, onClose };
+export function useSheetDrag({
+  translateY,
+  restingAtRef,
+  panelHeightRef,
+  scrollOffsetYRef,
+  busy,
+  interactive,
+  onContentDragChange,
+  onRequestClose,
+  onSpringBack,
+}: UseSheetDragOptions): { headerHandlers: GestureResponderHandlers; contentHandlers: GestureResponderHandlers } {
+  const latest = useRef({ busy, interactive, onContentDragChange, onRequestClose, onSpringBack });
+  latest.current = { busy, interactive, onContentDragChange, onRequestClose, onSpringBack };
 
-  useEffect(() => {
-    if (open) offset.setValue(0);
-  }, [open, offset]);
+  const dragStart = useRef(0);
+  const samples = useRef<DragSample[]>([]);
+  const lastOffset = useRef(0);
+  const moved = useRef(false);
+  const activeZone = useRef<DragZone | null>(null);
 
-  const responder = useRef(
+  const ready = () => !latest.current.busy && latest.current.interactive && restingAtRef.current !== null;
+
+  const createResponder = (zone: DragZone) =>
     PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
-      onMoveShouldSetPanResponder: (_event, gesture) => gesture.dy > 4 && gesture.dy > Math.abs(gesture.dx),
-      onPanResponderMove: (_event, gesture) => offset.setValue(Math.max(0, gesture.dy)),
-      onPanResponderRelease: (_event, gesture) => {
-        const back = () => springTo(offset, 0).start();
-        if (gesture.dy <= CLOSE_AT && !(gesture.dy > 12 && gesture.vy > CLOSE_SPEED)) {
-          back();
+      // Bubble-only on the header so child Pressables (the close button) win taps on start while
+      // empty header areas still respond to drags from the first pixel.
+      onStartShouldSetPanResponder: () =>
+        zone === 'header' && ready(),
+      onStartShouldSetPanResponderCapture: () => false,
+      onMoveShouldSetPanResponder: (_event, gesture) =>
+        zone === 'header' &&
+        shouldClaimDrag({
+          dx: gesture.dx,
+          dy: gesture.dy,
+          zone,
+          scrollOffsetY: 0,
+          busy: latest.current.busy,
+          interactive: ready(),
+        }),
+      onMoveShouldSetPanResponderCapture: (_event, gesture) =>
+        shouldClaimDrag({
+          dx: gesture.dx,
+          dy: gesture.dy,
+          zone,
+          scrollOffsetY: zone === 'content' ? scrollOffsetYRef.current : 0,
+          busy: latest.current.busy,
+          interactive: ready(),
+        }),
+      // Once the sheet owns a drag, do not hand it back to the ScrollView mid-gesture.
+      onPanResponderTerminationRequest: () => zone === 'header' && !moved.current,
+      onShouldBlockNativeResponder: () => true,
+      onPanResponderGrant: () => {
+        activeZone.current = zone;
+        dragStart.current = restingAtRef.current ?? 0;
+        lastOffset.current = dragStart.current;
+        samples.current = [];
+        moved.current = zone === 'content';
+        if (zone === 'content') {
+          latest.current.onContentDragChange(true);
+        }
+      },
+      onPanResponderMove: (_event, gesture) => {
+        if (latest.current.busy) return;
+        if (!moved.current) {
+          if (Math.abs(gesture.dy) < 1) return;
+          moved.current = true;
+        }
+        const at = Date.now();
+        samples.current = [...samples.current.filter((sample) => at - sample.at <= VELOCITY_WINDOW_MS), { at, dy: gesture.dy }];
+        const next = dragOffset(dragStart.current + gesture.dy);
+        lastOffset.current = next;
+        restingAtRef.current = next;
+        translateY.setValue(next);
+      },
+      onPanResponderRelease: () => {
+        const vy = releaseVelocity(samples.current, Date.now());
+        const wasContent = activeZone.current === 'content';
+        const didMove = moved.current;
+        activeZone.current = null;
+        moved.current = false;
+        if (wasContent) latest.current.onContentDragChange(false);
+
+        if (!didMove) {
+          if (dragStart.current !== 0) latest.current.onSpringBack(0);
           return;
         }
-        latest.current.onClose();
-        setTimeout(() => {
-          if (latest.current.open) back();
-        }, ANSWER_MS);
+        if (
+          shouldCloseOnRelease({
+            offsetY: lastOffset.current,
+            vy,
+            panelHeight: panelHeightRef.current,
+            busy: latest.current.busy,
+          })
+        ) {
+          latest.current.onRequestClose(vy);
+        } else {
+          latest.current.onSpringBack(vy);
+        }
       },
-      onPanResponderTerminate: () => springTo(offset, 0).start(),
-    }),
-  ).current;
+      onPanResponderTerminate: () => {
+        const wasContent = activeZone.current === 'content';
+        const didMove = moved.current;
+        activeZone.current = null;
+        moved.current = false;
+        if (wasContent) latest.current.onContentDragChange(false);
+        if (didMove || dragStart.current !== 0) {
+          latest.current.onSpringBack(0);
+        }
+      },
+    });
 
-  return { handlers: responder.panHandlers, style: { transform: [{ translateY: offset }] } };
+  const headerResponder = useRef(createResponder('header')).current;
+  const contentResponder = useRef(createResponder('content')).current;
+
+  return {
+    headerHandlers: headerResponder.panHandlers,
+    contentHandlers: contentResponder.panHandlers,
+  };
 }
