@@ -83,7 +83,7 @@ export function BillRow({ name, day, status, when, meta, amount, action, muted =
   );
 }
 
-function Ring({ label, onPress, icon, done = false, disabled = false }: NonNullable<BillRowContract['action']>) {
+function Ring({ label, onPress, icon, done = false, disabled = false, expanded }: NonNullable<BillRowContract['action']>) {
   const { palette } = useTheme();
   // A list that loads paid stays settled; only a new `done` pops and draws.
   const turnCount = useTurnedOn(done);
@@ -92,7 +92,7 @@ function Ring({ label, onPress, icon, done = false, disabled = false }: NonNulla
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ disabled, checked: done }}
+      accessibilityState={{ disabled, checked: done, expanded }}
       disabled={disabled}
       onPress={onPress}
       onPressIn={press.onPressIn}

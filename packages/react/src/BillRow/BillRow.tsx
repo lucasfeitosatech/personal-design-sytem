@@ -57,6 +57,7 @@ export function BillRow({ name, day, status, when, meta, amount, action, onPress
           aria-label={action.label}
           title={action.label}
           aria-pressed={action.done}
+          aria-expanded={action.expanded}
           // Off for a moment while the write is on its way: `disabled` would drop the focus with it.
           aria-disabled={action.disabled || undefined}
           onClick={action.disabled ? undefined : action.onPress}

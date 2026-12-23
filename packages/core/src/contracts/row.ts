@@ -23,6 +23,8 @@ export type BillRowAction = {
   /** The action already happened; the control shows it and stays available for the way back. */
   done?: boolean;
   disabled?: boolean;
+  /** The action opens something under its own row: whether it is open now, for a screen reader. */
+  expanded?: boolean;
 };
 
 export type BillRowContract = {
