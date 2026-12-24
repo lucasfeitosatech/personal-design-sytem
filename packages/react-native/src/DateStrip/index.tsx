@@ -112,7 +112,7 @@ function Step({ mark, label, onPress, disabled = false }: { mark: 'chevronLeft' 
       accessibilityState={{ disabled: disabled || !onPress }}
       disabled={disabled || !onPress}
       onPress={onPress}
-      style={[styles.step, disabled || !onPress ? styles.disabled : null]}
+      style={[styles.step, mark === 'chevronLeft' ? styles.first : styles.last, disabled || !onPress ? styles.disabled : null]}
     >
       <Glyph name={mark} size={20} color={palette.textSecondary} />
     </Pressable>

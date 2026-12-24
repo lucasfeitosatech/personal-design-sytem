@@ -33,6 +33,7 @@ export function Switch({ checked, onCheckedChange, label, hideLabel = false, des
         trackColor={{ false: palette.surfaceRaised, true: palette.accent }}
         thumbColor="#ffffff"
         ios_backgroundColor={palette.surfaceRaised}
+        style={styles.control}
       />
       {hideLabel && !description ? null : (
         <View style={styles.labels}>

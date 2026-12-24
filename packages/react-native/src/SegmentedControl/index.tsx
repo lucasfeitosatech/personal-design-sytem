@@ -1,7 +1,7 @@
 import { SEGMENTED_HEIGHT, type SegmentedControlContract } from '@lucasfeitosatech/design-core';
 import { radius } from '@lucasfeitosatech/design-tokens';
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, type LayoutChangeEvent, Pressable, StyleSheet, View } from 'react-native';
 import { springTo } from '../internal/spring';
 import { useReduceMotion } from '../internal/useReduceMotion';
 import { Text } from '../Text';
@@ -41,6 +41,12 @@ export function SegmentedControl({ value, onValueChange, options, label, hideLab
     return () => travel.stop();
   }, [index, share, reduced, x]);
 
+  // The width is read before the state is asked for: React may run the updater after the event is gone.
+  const measureWord = (event: LayoutChangeEvent) => {
+    const width = Math.ceil(event.nativeEvent.layout.width) + WORD * 2;
+    setWidest((seen) => Math.max(seen, width));
+  };
+
   return (
     <View style={[styles.group, stretch ? null : styles.hug]}>
       {!hideLabel ? (
@@ -71,7 +77,7 @@ export function SegmentedControl({ value, onValueChange, options, label, hideLab
               onPress={() => (selected ? undefined : onValueChange(option.value))}
               style={[styles.option, stretch ? styles.share : { minWidth: widest }, option.disabled && !disabled ? styles.disabled : null]}
             >
-              <View onLayout={stretch ? undefined : (event) => setWidest((seen) => Math.max(seen, Math.ceil(event.nativeEvent.layout.width) + WORD * 2))}>
+              <View onLayout={stretch ? undefined : measureWord}>
                 <Text size="md" weight={selected ? 'semibold' : 'medium'} tone={selected ? 'default' : 'secondary'} maxFontSizeMultiplier={1.2} style={styles.label}>
                   {option.label}
                 </Text>
