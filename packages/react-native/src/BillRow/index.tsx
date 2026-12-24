@@ -1,5 +1,5 @@
 import { BILL_ROW_MIN_HEIGHT, type BillRowContract } from '@lucasfeitosatech/design-core';
-import { Animated, Pressable, View } from 'react-native';
+import { Animated, Pressable, useWindowDimensions, View } from 'react-native';
 import { Chip } from '../Chip';
 import { DayTile } from '../DayTile';
 import { CheckMark, PopMark, useTurnedOn } from '../internal/CheckMark';
@@ -10,6 +10,9 @@ import { useTheme } from '../theme/ThemeProvider';
 import { RING, styles } from './styles';
 
 export type BillRowProps = BillRowContract;
+
+/** The narrowest screen, at the default type size, where the name and the figure still share a line. */
+const SIDE_BY_SIDE = 340;
 
 /**
  * A row that is read, with one control at its end. The day leads, the name stands against the
@@ -29,16 +32,19 @@ export function BillRow({ name, day, status, when, meta, amount, action, muted =
   // `bodyLabel` already carries the bill's name, so the name is never repeated.
   const announced = [bodyLabel, day?.label, status?.label, when?.label, meta, amount].filter((part): part is string => part !== undefined && part !== '').join(', ');
   const tone = muted ? 'secondary' : 'default';
+  // With larger type the figure leaves the name too little room, and it would break in the middle of the word.
+  const { width, fontScale } = useWindowDimensions();
+  const stacked = width < SIDE_BY_SIDE * Math.min(Math.max(fontScale, 1), 1.2);
 
   const body = (
     <>
       {day ? <DayTile {...day} label={bodyIsTarget ? undefined : day.label} /> : null}
       <View style={styles.main}>
-        <View style={styles.top}>
-          <Text size="base" weight="medium" tone={tone} maxFontSizeMultiplier={1.2} style={styles.name}>
+        <View style={stacked ? null : styles.top}>
+          <Text size="base" weight="medium" tone={tone} maxFontSizeMultiplier={1.2} style={stacked ? null : styles.name}>
             {name}
           </Text>
-          <Text size="md" weight="semibold" mono tone={tone} maxFontSizeMultiplier={1.2} style={styles.amount}>
+          <Text size="md" weight="semibold" mono tone={tone} maxFontSizeMultiplier={1.2} style={stacked ? null : styles.amount}>
             {amount}
           </Text>
         </View>
