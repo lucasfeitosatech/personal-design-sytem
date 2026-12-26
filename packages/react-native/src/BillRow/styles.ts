@@ -12,10 +12,10 @@ export const styles = StyleSheet.create({
   // With no control at the end the figure stands on the card's own margin.
   alone: { paddingRight: BLEED, marginRight: -BLEED },
   main: { flex: 1, minWidth: 0, gap: space[1] },
-  top: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: space[2] },
-  // The name wraps before it is cut, and the figure never breaks.
+  // Too long to share the line, the figure takes the next one. It never breaks.
+  top: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', columnGap: space[2] },
   name: { flexShrink: 1 },
-  amount: { flexShrink: 0, textAlign: 'right' },
+  amount: { flexShrink: 0 },
   details: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 6, rowGap: space[1] },
   detail: { flexShrink: 1 },
   // The ring is the visual; the button around it keeps the touch target and hangs over the row's edge.
